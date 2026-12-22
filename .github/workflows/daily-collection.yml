@@ -136,6 +136,9 @@ jobs:
       - name: Audit weekly reference archive
         run: python scripts/audit_reference_archive.py
 
+      - name: Record successful collection status
+        run: python scripts/record_collection_status.py
+
       - name: Commit updated statistics
         run: |
           git config user.name "github-actions[bot]"
@@ -144,6 +147,7 @@ jobs:
           git add data/fire_squad.db
           git add data/roster.json
           git add data/roster_status.json
+          git add data/collection_status.json
           git add data/membership_history.json
           git add reports/
 
