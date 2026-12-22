@@ -1,3 +1,4 @@
+import argparse
 import csv
 import json
 import sqlite3
@@ -20,8 +21,29 @@ current_monday = (
     now - timedelta(days=now.weekday())
 ).replace(hour=0, minute=0, second=0, microsecond=0)
 
-week_start = current_monday - timedelta(days=7)
-week_end = current_monday
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--week-start",
+    help="Reporting week Monday in YYYY-MM-DD format"
+)
+args = parser.parse_args()
+
+if args.week_start:
+    try:
+        week_start = datetime.strptime(
+            args.week_start, "%Y-%m-%d"
+        ).replace(tzinfo=EASTERN)
+    except ValueError:
+        parser.error("Use YYYY-MM-DD format")
+
+    if week_start.weekday() != 0:
+        parser.error("Week start must be a Monday")
+
+    if week_start >= current_monday:
+        parser.error("Reporting week must be completed")
+else:
+    week_start = current_monday - timedelta(days=7)
+week_end = week_start + timedelta(days=7)
 
 start_utc = week_start.astimezone(timezone.utc)
 end_utc = week_end.astimezone(timezone.utc)
@@ -248,3 +270,4 @@ print(json_path)
 print(csv_path)
 
 conn.close()
+
