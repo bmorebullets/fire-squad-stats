@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-22T02:27:27.332908+00:00",
+  "official_member_count": 26,
+  "discovery_member_count": null,
+  "active_members": 19,
+  "verified_members": 19,
+  "new_members": 0,
+  "departed_members": 0,
+  "unresolved_accounts": [],
+  "warnings": [
+    "Official count 26 differs from active roster count 19"
+  ]
+}

@@ -1,102 +1,102 @@
 {
-    "clan_name":  "FIRESQUAD",
-    "clan_tag":  "FIRE",
-    "clan_id":  "clan.5b3757a892874ac9aa2a4183a2fbce7a",
-    "members":  [
-                    {
-                        "name":  "bmorebullets",
-                        "account_id":  "account.b6294cbba15f46ed8f326b7ec4c2b9ea",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "BoofannyH",
-                        "account_id":  "account.b4b609535b5e4844ae4cd30cff77e6ae",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "cberhow",
-                        "account_id":  "account.5b772d2f045b4115986440847c1d3aac",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "dee3ed",
-                        "account_id":  "account.3da782dc485e4abe96491d540b4fddaa",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "DIONYSUS 83",
-                        "account_id":  "account.5c238e6af3e04836b319e12147103776",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "Dr flox",
-                        "account_id":  "account.5df2819967da48d48e6d499dc3c638b4",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "DurddyDan",
-                        "account_id":  "account.426f5dc5919a452cbe40519dfe2a5dbe",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "FishY Aliz",
-                        "account_id":  "account.7c4b6ab39b5d4732b7b99ad9f55c4172",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "GuardOfEdenX",
-                        "account_id":  "account.55c4b5c382ed45369a78ffb4f2a6d3ee",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "iVagiterian",
-                        "account_id":  "account.8d3fd086dc3f43f9b75bd50f447206b5",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "Johnwick669",
-                        "account_id":  "account.673e8de89b5646cc980915377f813203",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "KN1FER101",
-                        "account_id":  "account.a2c33cdfead9427097d8103b1524f57d",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "Mumbles8Tre",
-                        "account_id":  "account.c6e21087995d46928477e432b7718ce4",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "NO WAY 85",
-                        "account_id":  "account.c91327237bd04789ae8c8678d6e13df8",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "TallishQuasar32",
-                        "account_id":  "account.7dbfaa8c6499437cbd339009967a8d94",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "TwoPuffz",
-                        "account_id":  "account.f16a5c41565f473eacd10f86e2ae10f0",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "WallieNeWman9",
-                        "account_id":  "account.6b94299af1784bc4b0f192c0ba137a99",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "WINGMAN3474",
-                        "account_id":  "account.b3936322a3764e2580704c9a97b0c57c",
-                        "platform":  "xbox"
-                    },
-                    {
-                        "name":  "WoahBoul",
-                        "account_id":  "account.204e01a874154cba8c1082f4869db415",
-                        "platform":  "xbox"
-                    }
-                ]
+  "clan_name": "FIRESQUAD",
+  "clan_tag": "FIRE",
+  "clan_id": "clan.5b3757a892874ac9aa2a4183a2fbce7a",
+  "members": [
+    {
+      "name": "bmorebullets",
+      "account_id": "account.b6294cbba15f46ed8f326b7ec4c2b9ea",
+      "platform": "xbox"
+    },
+    {
+      "name": "BoofannyH",
+      "account_id": "account.b4b609535b5e4844ae4cd30cff77e6ae",
+      "platform": "xbox"
+    },
+    {
+      "name": "cberhow",
+      "account_id": "account.5b772d2f045b4115986440847c1d3aac",
+      "platform": "xbox"
+    },
+    {
+      "name": "dee3ed",
+      "account_id": "account.3da782dc485e4abe96491d540b4fddaa",
+      "platform": "xbox"
+    },
+    {
+      "name": "DIONYSUS 83",
+      "account_id": "account.5c238e6af3e04836b319e12147103776",
+      "platform": "xbox"
+    },
+    {
+      "name": "Dr flox",
+      "account_id": "account.5df2819967da48d48e6d499dc3c638b4",
+      "platform": "xbox"
+    },
+    {
+      "name": "DurddyDan",
+      "account_id": "account.426f5dc5919a452cbe40519dfe2a5dbe",
+      "platform": "xbox"
+    },
+    {
+      "name": "FishY Aliz",
+      "account_id": "account.7c4b6ab39b5d4732b7b99ad9f55c4172",
+      "platform": "xbox"
+    },
+    {
+      "name": "GuardOfEdenX",
+      "account_id": "account.55c4b5c382ed45369a78ffb4f2a6d3ee",
+      "platform": "xbox"
+    },
+    {
+      "name": "iVagiterian",
+      "account_id": "account.8d3fd086dc3f43f9b75bd50f447206b5",
+      "platform": "xbox"
+    },
+    {
+      "name": "Johnwick669",
+      "account_id": "account.673e8de89b5646cc980915377f813203",
+      "platform": "xbox"
+    },
+    {
+      "name": "KN1FER101",
+      "account_id": "account.a2c33cdfead9427097d8103b1524f57d",
+      "platform": "xbox"
+    },
+    {
+      "name": "Mumbles8Tre",
+      "account_id": "account.c6e21087995d46928477e432b7718ce4",
+      "platform": "xbox"
+    },
+    {
+      "name": "NO WAY 85",
+      "account_id": "account.c91327237bd04789ae8c8678d6e13df8",
+      "platform": "xbox"
+    },
+    {
+      "name": "TallishQuasar32",
+      "account_id": "account.7dbfaa8c6499437cbd339009967a8d94",
+      "platform": "xbox"
+    },
+    {
+      "name": "TwoPuffz",
+      "account_id": "account.f16a5c41565f473eacd10f86e2ae10f0",
+      "platform": "xbox"
+    },
+    {
+      "name": "WallieNeWman9",
+      "account_id": "account.6b94299af1784bc4b0f192c0ba137a99",
+      "platform": "xbox"
+    },
+    {
+      "name": "WINGMAN3474",
+      "account_id": "account.b3936322a3764e2580704c9a97b0c57c",
+      "platform": "xbox"
+    },
+    {
+      "name": "WoahBoul",
+      "account_id": "account.204e01a874154cba8c1082f4869db415",
+      "platform": "xbox"
+    }
+  ]
 }

@@ -77,6 +77,8 @@ stored_ids = {
 
 print("\nROSTER RECONCILIATION")
 print("Missing roster members:", len(roster_ids - stored_ids))
-print("Extra stored players:", len(stored_ids - roster_ids))
+print("Historical or inactive players:", len(stored_ids - roster_ids))
 
 conn.close()
+
+
