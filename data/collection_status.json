@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-22T22:20:42.868827+00:00",
+  "collection_started_at": "2026-12-22T22:18:11.886582+00:00",
+  "report_week": "2026-12-14",
+  "report_generated_at": "2026-12-22T22:20:42.674047+00:00",
+  "report_sha256": "55756b28cedaebb07666fb56b27c4fb4d2b79f52dffa7fae47272df58d824e2c",
+  "database_sha256": "37fa60afd6e834506e953171745b760156b5ece16eb8b065dd7c097601b509bb",
+  "database_integrity": "ok",
+  "unique_matches": 681,
+  "player_matches": 1355,
+  "bot_covered_matches": 681,
+  "bot_coverage_pct": 100.0,
+  "earliest_match": "2026-12-08T01:03:31Z",
+  "latest_match": "2026-12-22T21:49:54Z",
+  "active_members": 19,
+  "verified_members": 19,
+  "roster_warnings": [
+    "Official count 26 differs from active roster count 19"
+  ],
+  "reference_status": "provisional",
+  "workflow_run_id": "51184495848",
+  "execution_source": "github_actions"
+}
