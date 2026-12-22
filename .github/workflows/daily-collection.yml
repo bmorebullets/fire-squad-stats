@@ -1,0 +1,103 @@
+name: FIRE Squad Daily Collection
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 11 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fire-squad-data-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      PUBG_API_KEY: ${{ secrets.PUBG_API_KEY }}
+      ENABLE_ROSTER_DISCOVERY: '0'
+      PYTHONUNBUFFERED: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Synchronize FIRE roster
+        run: python scripts/sync_roster.py
+
+      - name: Collect PUBG match statistics
+        run: python scripts/collect.py
+
+      - name: Validate database
+        run: python scripts/validate_database.py
+
+      - name: Enforce database integrity
+        run: |
+          python - <<'PY'
+          import sqlite3
+          import json
+
+          conn = sqlite3.connect("data/fire_squad.db")
+
+          integrity = conn.execute(
+              "PRAGMA integrity_check"
+          ).fetchall()
+
+          if integrity != [("ok",)]:
+              raise SystemExit("Database integrity check failed")
+
+          if conn.execute("PRAGMA foreign_key_check").fetchall():
+              raise SystemExit("Foreign key violations detected")
+
+          roster = json.load(open("data/roster.json"))
+
+          roster_ids = {
+              m["account_id"] for m in roster["members"]
+          }
+
+          stored_ids = {
+              row[0] for row in
+              conn.execute("SELECT account_id FROM players")
+          }
+
+          if roster_ids - stored_ids:
+              raise SystemExit("Missing roster members")
+
+          invalid = conn.execute("""
+              SELECT COUNT(*) FROM matches
+              WHERE match_type <> 'official'
+                 OR match_type IS NULL
+          """).fetchone()[0]
+
+          if invalid:
+              raise SystemExit("Non-official matches detected")
+
+          print("All mandatory validation checks passed")
+          conn.close()
+          PY
+
+      - name: Commit updated statistics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/fire_squad.db
+          git add data/roster.json
+          git add data/roster_status.json
+          git add data/membership_history.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Automated FIRE Squad statistics update"
+            git push origin main
+          fi
