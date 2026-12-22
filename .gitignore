@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FIRE Squad dashboard source
+!/site/
+!/site/index.html
+!/site/styles.css
+!/site/app.js
+
+# Generated FIRE Squad website
+/dist/

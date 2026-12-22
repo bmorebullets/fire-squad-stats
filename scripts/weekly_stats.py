@@ -12,7 +12,7 @@ ROSTER_PATH = ROOT / "data" / "roster.json"
 STATUS_PATH = ROOT / "data" / "roster_status.json"
 REPORT_DIR = ROOT / "reports"
 
-MIN_MATCHES = 25
+MIN_MATCHES = 20
 EASTERN = ZoneInfo("America/New_York")
 
 now = datetime.now(EASTERN)

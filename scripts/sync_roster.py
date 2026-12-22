@@ -55,9 +55,13 @@ discovery_count = None
 print("FIRE SQUAD ROSTER SYNCHRONIZATION")
 print("=" * 60)
 
+clan_level = None
+
 try:
     clan = api_get(f"/shards/xbox/clans/{CLAN_ID}")
     official_count = clan["data"]["attributes"]["clanMemberCount"]
+    clan_level = clan["data"]["attributes"].get("clanLevel")
+    print("Official clan level:", clan_level)
     print("Official clan count:", official_count)
 except Exception as error:
     warnings.append(f"Clan lookup failed: {error}")
@@ -196,6 +200,7 @@ roster["members"] = sorted(
 status = {
     "checked_at": NOW,
     "official_member_count": official_count,
+    "clan_level": clan_level,
     "discovery_member_count": discovery_count,
     "active_members": len(active),
     "verified_members": len(verified),

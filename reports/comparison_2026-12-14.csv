@@ -1,20 +1,20 @@
 name,account_id,current_rank,previous_rank,rank_change,eligibility_status,current_rounds,previous_rounds,current_kad,previous_kad,current_adr,previous_adr,rounds_change,rounds_pct_change,kad_change,kad_pct_change,adr_change,adr_pct_change,kills_change,assists_change,wins_change,win_pct_point_change,kpr_change
-Dr flox,account.5df2819967da48d48e6d499dc3c638b4,1,2,1,qualified,80,47,5.54,5.32,275.04,262.28,33,70.21,0.22,4.14,12.76,4.87,83,13,7,5.24,0.3
-DurddyDan,account.426f5dc5919a452cbe40519dfe2a5dbe,2,3,1,qualified,79,63,5.33,5.28,262.13,255.27,16,25.4,0.05,0.95,6.86,2.69,51,-9,7,7.57,0.27
-WINGMAN3474,account.b3936322a3764e2580704c9a97b0c57c,3,6,3,qualified,60,36,5.19,3.49,276.14,191.03,24,66.67,1.7,48.71,85.11,44.55,61,28,-3,-10.56,0.47
-TwoPuffz,account.f16a5c41565f473eacd10f86e2ae10f0,4,5,1,qualified,73,29,4.47,3.89,208.79,171.87,44,151.72,0.58,14.91,36.92,21.48,77,34,4,3.4,0.32
-WallieNeWman9,account.6b94299af1784bc4b0f192c0ba137a99,5,,,newly_qualified,50,0,3.96,0,188.42,0,50,,,,,,73,31,2,,
-GuardOfEdenX,account.55c4b5c382ed45369a78ffb4f2a6d3ee,6,4,-2,qualified,100,73,3.59,4.49,176.18,224.48,27,36.99,-0.9,-20.04,-48.3,-21.52,-5,24,2,-0.22,-0.54
-bmorebullets,account.b6294cbba15f46ed8f326b7ec4c2b9ea,7,7,0,qualified,40,28,3.57,3.37,166.64,176.43,12,42.86,0.2,5.93,-9.79,-5.55,22,9,3,6.43,0.23
-Johnwick669,account.673e8de89b5646cc980915377f813203,8,9,1,qualified,48,35,3.48,2.91,174.97,173.88,13,37.14,0.57,19.59,1.09,0.63,30,12,5,10.42,0.41
-FishY Aliz,account.7c4b6ab39b5d4732b7b99ad9f55c4172,9,8,-1,qualified,25,27,3.22,3.21,170.06,161.5,-2,-7.41,0.01,0.31,8.56,5.3,-3,-2,-3,-11.11,-0.05
-dee3ed,account.3da782dc485e4abe96491d540b4fddaa,10,10,0,qualified,114,25,2.8,2.82,151.04,161.59,89,356.0,-0.02,-0.71,-10.55,-6.53,82,35,7,-0.11,0.03
-TallishQuasar32,account.7dbfaa8c6499437cbd339009967a8d94,11,,,newly_qualified,31,16,1.84,2.97,90.66,146.88,15,93.75,-1.13,-38.05,-56.22,-38.28,2,3,4,12.9,-0.42
-iVagiterian,account.8d3fd086dc3f43f9b75bd50f447206b5,,,,unqualified,24,5,6.02,2.07,289.4,126.61,19,380.0,3.95,190.82,162.79,128.58,49,22,3,12.5,1.57
-DIONYSUS 83,account.5c238e6af3e04836b319e12147103776,,1,,no_longer_qualified,24,26,5.98,6.91,306.25,325.62,-2,-7.69,-0.93,-13.46,-19.37,-5.95,-23,-2,1,4.48,-0.73
+iVagiterian,account.8d3fd086dc3f43f9b75bd50f447206b5,1,,,newly_qualified,24,5,6.02,2.07,289.4,126.61,19,380.0,3.95,190.82,162.79,128.58,49,22,3,12.5,1.57
+DIONYSUS 83,account.5c238e6af3e04836b319e12147103776,2,1,-1,qualified,24,26,5.98,6.91,306.25,325.62,-2,-7.69,-0.93,-13.46,-19.37,-5.95,-23,-2,1,4.48,-0.73
+Dr flox,account.5df2819967da48d48e6d499dc3c638b4,3,2,-1,qualified,80,47,5.54,5.32,275.04,262.28,33,70.21,0.22,4.14,12.76,4.87,83,13,7,5.24,0.3
+DurddyDan,account.426f5dc5919a452cbe40519dfe2a5dbe,4,3,-1,qualified,79,63,5.33,5.28,262.13,255.27,16,25.4,0.05,0.95,6.86,2.69,51,-9,7,7.57,0.27
+WINGMAN3474,account.b3936322a3764e2580704c9a97b0c57c,5,6,1,qualified,60,36,5.19,3.49,276.14,191.03,24,66.67,1.7,48.71,85.11,44.55,61,28,-3,-10.56,0.47
+TwoPuffz,account.f16a5c41565f473eacd10f86e2ae10f0,6,5,-1,qualified,73,29,4.47,3.89,208.79,171.87,44,151.72,0.58,14.91,36.92,21.48,77,34,4,3.4,0.32
+WallieNeWman9,account.6b94299af1784bc4b0f192c0ba137a99,7,,,newly_qualified,50,0,3.96,0,188.42,0,50,,,,,,73,31,2,,
+GuardOfEdenX,account.55c4b5c382ed45369a78ffb4f2a6d3ee,8,4,-4,qualified,100,73,3.59,4.49,176.18,224.48,27,36.99,-0.9,-20.04,-48.3,-21.52,-5,24,2,-0.22,-0.54
+bmorebullets,account.b6294cbba15f46ed8f326b7ec4c2b9ea,9,7,-2,qualified,40,28,3.57,3.37,166.64,176.43,12,42.86,0.2,5.93,-9.79,-5.55,22,9,3,6.43,0.23
+Johnwick669,account.673e8de89b5646cc980915377f813203,10,9,-1,qualified,48,35,3.48,2.91,174.97,173.88,13,37.14,0.57,19.59,1.09,0.63,30,12,5,10.42,0.41
+FishY Aliz,account.7c4b6ab39b5d4732b7b99ad9f55c4172,11,8,-3,qualified,25,27,3.22,3.21,170.06,161.5,-2,-7.41,0.01,0.31,8.56,5.3,-3,-2,-3,-11.11,-0.05
+dee3ed,account.3da782dc485e4abe96491d540b4fddaa,12,10,-2,qualified,114,25,2.8,2.82,151.04,161.59,89,356.0,-0.02,-0.71,-10.55,-6.53,82,35,7,-0.11,0.03
+BoofannyH,account.b4b609535b5e4844ae4cd30cff77e6ae,13,,,newly_qualified,21,7,2.42,1.42,113.46,84.45,14,200.0,1.0,70.42,29.01,34.35,12,11,-1,-14.29,0.28
+TallishQuasar32,account.7dbfaa8c6499437cbd339009967a8d94,14,,,newly_qualified,31,16,1.84,2.97,90.66,146.88,15,93.75,-1.13,-38.05,-56.22,-38.28,2,3,4,12.9,-0.42
 NO WAY 85,account.c91327237bd04789ae8c8678d6e13df8,,,,unqualified,11,10,3.44,3.77,161.79,207.0,1,10.0,-0.33,-8.75,-45.21,-21.84,0,3,1,9.09,-0.14
 WoahBoul,account.204e01a874154cba8c1082f4869db415,,,,unqualified,5,5,2.81,4.67,181.44,206.71,0,0.0,-1.86,-39.83,-25.27,-12.22,-3,-5,0,0.0,-0.6
-BoofannyH,account.b4b609535b5e4844ae4cd30cff77e6ae,,,,unqualified,21,7,2.42,1.42,113.46,84.45,14,200.0,1.0,70.42,29.01,34.35,12,11,-1,-14.29,0.28
 cberhow,account.5b772d2f045b4115986440847c1d3aac,,,,unqualified,3,0,0.0,0,0.0,0,3,,,,,,0,0,0,,
 KN1FER101,account.a2c33cdfead9427097d8103b1524f57d,,,,unqualified,0,0,0,0,0,0,0,,,,,,0,0,0,,
 Mumbles8Tre,account.c6e21087995d46928477e432b7718ce4,,,,unqualified,0,0,0,0,0,0,0,,,,,,0,0,0,,

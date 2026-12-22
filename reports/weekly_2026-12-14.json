@@ -4,8 +4,8 @@
   "period_start": "2026-12-14",
   "period_end": "2026-12-20",
   "timezone": "America/New_York",
-  "generated_at": "2026-12-22T02:46:39.261566+00:00",
-  "minimum_matches": 25,
+  "generated_at": "2026-12-22T04:01:35.163600+00:00",
+  "minimum_matches": 20,
   "roster_members": 19,
   "official_member_count": 26,
   "roster_warnings": [
@@ -13,7 +13,7 @@
   ],
   "membership_basis": "Current verified roster",
   "active_players": 17,
-  "eligible_players": 11,
+  "eligible_players": 14,
   "summary": {
     "player_rounds": 788,
     "player_wins": 67,
@@ -27,6 +27,54 @@
   "players": [
     {
       "rank": 1,
+      "name": "iVagiterian",
+      "account_id": "account.8d3fd086dc3f43f9b75bd50f447206b5",
+      "platform": "xbox",
+      "eligible": true,
+      "rounds": 24,
+      "wins": 3,
+      "win_pct": 12.5,
+      "top10": 9,
+      "kills": 52,
+      "assists": 23,
+      "damage": 6945.71,
+      "adr": 289.4,
+      "kpr": 2.17,
+      "apr": 0.96,
+      "kad": 6.02,
+      "knocks": 41,
+      "revives": 10,
+      "headshots": 14,
+      "headshot_pct": 26.92,
+      "longest_kill_m": 306.11,
+      "avg_survival_min": 12.43
+    },
+    {
+      "rank": 2,
+      "name": "DIONYSUS 83",
+      "account_id": "account.5c238e6af3e04836b319e12147103776",
+      "platform": "xbox",
+      "eligible": true,
+      "rounds": 24,
+      "wins": 2,
+      "win_pct": 8.33,
+      "top10": 13,
+      "kills": 47,
+      "assists": 23,
+      "damage": 7349.9,
+      "adr": 306.25,
+      "kpr": 1.96,
+      "apr": 0.96,
+      "kad": 5.98,
+      "knocks": 43,
+      "revives": 15,
+      "headshots": 12,
+      "headshot_pct": 25.53,
+      "longest_kill_m": 398.67,
+      "avg_survival_min": 13.55
+    },
+    {
+      "rank": 3,
       "name": "Dr flox",
       "account_id": "account.5df2819967da48d48e6d499dc3c638b4",
       "platform": "xbox",
@@ -50,7 +98,7 @@
       "avg_survival_min": 14.49
     },
     {
-      "rank": 2,
+      "rank": 4,
       "name": "DurddyDan",
       "account_id": "account.426f5dc5919a452cbe40519dfe2a5dbe",
       "platform": "xbox",
@@ -74,7 +122,7 @@
       "avg_survival_min": 13.32
     },
     {
-      "rank": 3,
+      "rank": 5,
       "name": "WINGMAN3474",
       "account_id": "account.b3936322a3764e2580704c9a97b0c57c",
       "platform": "xbox",
@@ -98,7 +146,7 @@
       "avg_survival_min": 13.55
     },
     {
-      "rank": 4,
+      "rank": 6,
       "name": "TwoPuffz",
       "account_id": "account.f16a5c41565f473eacd10f86e2ae10f0",
       "platform": "xbox",
@@ -122,7 +170,7 @@
       "avg_survival_min": 12.08
     },
     {
-      "rank": 5,
+      "rank": 7,
       "name": "WallieNeWman9",
       "account_id": "account.6b94299af1784bc4b0f192c0ba137a99",
       "platform": "xbox",
@@ -146,7 +194,7 @@
       "avg_survival_min": 11.72
     },
     {
-      "rank": 6,
+      "rank": 8,
       "name": "GuardOfEdenX",
       "account_id": "account.55c4b5c382ed45369a78ffb4f2a6d3ee",
       "platform": "xbox",
@@ -170,7 +218,7 @@
       "avg_survival_min": 12.03
     },
     {
-      "rank": 7,
+      "rank": 9,
       "name": "bmorebullets",
       "account_id": "account.b6294cbba15f46ed8f326b7ec4c2b9ea",
       "platform": "xbox",
@@ -194,7 +242,7 @@
       "avg_survival_min": 11.36
     },
     {
-      "rank": 8,
+      "rank": 10,
       "name": "Johnwick669",
       "account_id": "account.673e8de89b5646cc980915377f813203",
       "platform": "xbox",
@@ -218,7 +266,7 @@
       "avg_survival_min": 12.8
     },
     {
-      "rank": 9,
+      "rank": 11,
       "name": "FishY Aliz",
       "account_id": "account.7c4b6ab39b5d4732b7b99ad9f55c4172",
       "platform": "xbox",
@@ -242,7 +290,7 @@
       "avg_survival_min": 14.12
     },
     {
-      "rank": 10,
+      "rank": 12,
       "name": "dee3ed",
       "account_id": "account.3da782dc485e4abe96491d540b4fddaa",
       "platform": "xbox",
@@ -266,7 +314,31 @@
       "avg_survival_min": 11.75
     },
     {
-      "rank": 11,
+      "rank": 13,
+      "name": "BoofannyH",
+      "account_id": "account.b4b609535b5e4844ae4cd30cff77e6ae",
+      "platform": "xbox",
+      "eligible": true,
+      "rounds": 21,
+      "wins": 0,
+      "win_pct": 0.0,
+      "top10": 8,
+      "kills": 15,
+      "assists": 12,
+      "damage": 2382.61,
+      "adr": 113.46,
+      "kpr": 0.71,
+      "apr": 0.57,
+      "kad": 2.42,
+      "knocks": 16,
+      "revives": 8,
+      "headshots": 3,
+      "headshot_pct": 20.0,
+      "longest_kill_m": 169.63,
+      "avg_survival_min": 11.06
+    },
+    {
+      "rank": 14,
       "name": "TallishQuasar32",
       "account_id": "account.7dbfaa8c6499437cbd339009967a8d94",
       "platform": "xbox",
@@ -288,54 +360,6 @@
       "headshot_pct": 33.33,
       "longest_kill_m": 151.04,
       "avg_survival_min": 13.62
-    },
-    {
-      "rank": null,
-      "name": "iVagiterian",
-      "account_id": "account.8d3fd086dc3f43f9b75bd50f447206b5",
-      "platform": "xbox",
-      "eligible": false,
-      "rounds": 24,
-      "wins": 3,
-      "win_pct": 12.5,
-      "top10": 9,
-      "kills": 52,
-      "assists": 23,
-      "damage": 6945.71,
-      "adr": 289.4,
-      "kpr": 2.17,
-      "apr": 0.96,
-      "kad": 6.02,
-      "knocks": 41,
-      "revives": 10,
-      "headshots": 14,
-      "headshot_pct": 26.92,
-      "longest_kill_m": 306.11,
-      "avg_survival_min": 12.43
-    },
-    {
-      "rank": null,
-      "name": "DIONYSUS 83",
-      "account_id": "account.5c238e6af3e04836b319e12147103776",
-      "platform": "xbox",
-      "eligible": false,
-      "rounds": 24,
-      "wins": 2,
-      "win_pct": 8.33,
-      "top10": 13,
-      "kills": 47,
-      "assists": 23,
-      "damage": 7349.9,
-      "adr": 306.25,
-      "kpr": 1.96,
-      "apr": 0.96,
-      "kad": 5.98,
-      "knocks": 43,
-      "revives": 15,
-      "headshots": 12,
-      "headshot_pct": 25.53,
-      "longest_kill_m": 398.67,
-      "avg_survival_min": 13.55
     },
     {
       "rank": null,
@@ -384,30 +408,6 @@
       "headshot_pct": 40.0,
       "longest_kill_m": 59.34,
       "avg_survival_min": 8.53
-    },
-    {
-      "rank": null,
-      "name": "BoofannyH",
-      "account_id": "account.b4b609535b5e4844ae4cd30cff77e6ae",
-      "platform": "xbox",
-      "eligible": false,
-      "rounds": 21,
-      "wins": 0,
-      "win_pct": 0.0,
-      "top10": 8,
-      "kills": 15,
-      "assists": 12,
-      "damage": 2382.61,
-      "adr": 113.46,
-      "kpr": 0.71,
-      "apr": 0.57,
-      "kad": 2.42,
-      "knocks": 16,
-      "revives": 8,
-      "headshots": 3,
-      "headshot_pct": 20.0,
-      "longest_kill_m": 169.63,
-      "avg_survival_min": 11.06
     },
     {
       "rank": null,
