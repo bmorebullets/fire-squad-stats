@@ -1,0 +1,37 @@
+name: PUBG API Connectivity Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test PUBG API
+        env:
+          PUBG_API_KEY: ${{ secrets.PUBG_API_KEY }}
+        run: |
+          curl --fail --silent --show-error \
+            --header "Authorization: Bearer $PUBG_API_KEY" \
+            --header "Accept: application/vnd.api+json" \
+            "https://api.pubg.com/shards/xbox/players?filter%5BplayerNames%5D=bmorebullets" \
+            --output response.json
+
+          python3 - <<'PY'
+          import json
+
+          with open("response.json") as f:
+              data = json.load(f)
+
+          player = data["data"][0]
+
+          print("PUBG API connection successful")
+          print("Player:", player["attributes"]["name"])
+          print("Account ID:", player["id"])
+          print("Clan ID:", player["attributes"].get("clanId"))
+          print("Available matches:", len(player["relationships"]["matches"]["data"]))
+          PY
