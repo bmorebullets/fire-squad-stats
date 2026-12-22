@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configure Python
         uses: actions/setup-python@v5
@@ -85,6 +87,14 @@ jobs:
           conn.close()
           PY
 
+      - name: Generate completed weekly reports
+        run: |
+          python scripts/weekly_stats.py
+          python scripts/compare_weeks.py
+
+      - name: Validate dashboard build
+        run: python scripts/build_dashboard.py
+
       - name: Commit updated statistics
         run: |
           git config user.name "github-actions[bot]"
@@ -94,6 +104,7 @@ jobs:
           git add data/roster.json
           git add data/roster_status.json
           git add data/membership_history.json
+          git add reports/
 
           if git diff --cached --quiet; then
             echo "No changes to commit"
