@@ -1,7 +1,8 @@
 
 import json
 import math
-from datetime import datetime
+from datetime import date, datetime
+from import_bot_reference import validate_period
 from pathlib import Path
 
 from adjusted_rankings import (
@@ -48,11 +49,10 @@ def load_reference(period_start, period_end):
             snapshot["observed_at"]
         )
 
-        if observed.tzinfo is None:
-            raise ValueError("Missing reference timezone")
-
-        if observed.date().isoformat() < period_end:
-            raise ValueError("Stale reference timestamp")
+        validate_period(
+            date.fromisoformat(period_start),
+            observed
+        )
 
         if not isinstance(snapshot["players"], dict):
             raise ValueError("Invalid reference player data")
