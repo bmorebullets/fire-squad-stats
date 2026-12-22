@@ -76,7 +76,9 @@ def audit_archive():
         if reference_path.exists():
 
             entry["sha256"] = hashlib.sha256(
-                reference_path.read_bytes()
+                reference_path.read_bytes().replace(
+                    b"\r\n", b"\n"
+                )
             ).hexdigest()
 
             with redirect_stdout(sys.stderr):
