@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import json
 from pathlib import Path
 from datetime import datetime
@@ -73,7 +73,7 @@ categories = [
     ("Kills", "TOP ELIMINATORS", "kills"),
     ("Assists", "TOP WINGMEN", "assists"),
     ("ADR", "HEAVY HITTERS", "adr"),
-    ("KAD", "OVERALL PERFORMANCE", "kad")
+    ("KAD", "RAW KAD LEADERS", "kad")
 ]
 
 eligible = [
@@ -208,7 +208,7 @@ for filename, title, metric in categories:
 
     draw.text(
         (540, 1300),
-        "Raw statistics - bot adjustments pending",
+        "Raw statistics | No bot penalties applied",
         font=font(21),
         fill=MUTED, anchor="ma"
     )
@@ -220,8 +220,348 @@ for filename, title, metric in categories:
     print(f"CREATED: {destination.name}")
 
 print()
+
+
+# Bot-adjusted graphics
+
+RED = "#F87171"
+
+adjusted = report.get("adjusted_rankings") or {}
+
+ranked = sorted(
+    [
+        p for p in report["players"]
+        if p.get("adjusted_rank") is not None
+        and p.get("adjusted_kad") is not None
+    ],
+    key=lambda p: p["adjusted_rank"]
+)
+
+complete_reference = (
+    adjusted.get("status") == "provisional"
+    and adjusted.get("eligible_players")
+        == adjusted.get("raw_eligible_players")
+    and bool(ranked)
+)
+
+def new_graphic(title, subtitle, accent):
+
+    image = Image.new("RGB", (WIDTH, HEIGHT), BG)
+    draw = ImageDraw.Draw(image)
+
+    draw.rectangle((0, 0, WIDTH, 14), fill=accent)
+
+    draw.text(
+        (60, 55), "FIRE SQUAD",
+        font=font(76, True), fill=ORANGE
+    )
+
+    draw.text(
+        (64, 150), subtitle,
+        font=font(35, True), fill=WHITE
+    )
+
+    draw.text(
+        (64, 220), title,
+        font=fitted_font(draw, title, 48, 950),
+        fill=accent
+    )
+
+    draw.text(
+        (64, 290), period,
+        font=font(27), fill=MUTED
+    )
+
+    draw.line(
+        (60, 345, 1020, 345),
+        fill=accent, width=3
+    )
+
+    return image, draw
+
+
+def adjusted_footer(draw):
+
+    draw.line(
+        (60, 1130, 1020, 1130),
+        fill=TRACK, width=2
+    )
+
+    lines = [
+        (
+            f"UNRANKED | MINIMUM {report['minimum_matches']} MATCHES",
+            24, MUTED
+        ),
+        (
+            "PROVISIONAL | PUBGCLANS.NET REFERENCE",
+            24, GOLD
+        ),
+        (
+            "Squad reference applied to all unranked modes",
+            22, MUTED
+        ),
+        (
+            "Reference strikes are not official PUBG bans",
+            22, MUTED
+        ),
+        (
+            "FIRE SQUAD STATS",
+            30, ORANGE
+        )
+    ]
+
+    for index, (text, size, color) in enumerate(lines):
+
+        draw.text(
+            (540, 1150 + index * 37),
+            text,
+            font=font(size, index in (0, 1, 4)),
+            fill=color,
+            anchor="ma"
+        )
+
+
+def unavailable(draw):
+
+    draw.rounded_rectangle(
+        (60, 420, 1020, 810),
+        radius=22,
+        fill=PANEL
+    )
+
+    draw.text(
+        (540, 500), "UNAVAILABLE",
+        font=font(55, True),
+        fill=MUTED,
+        anchor="ma"
+    )
+
+    for index, line in enumerate([
+        "Complete reference data required.",
+        "No adjusted award has been assigned.",
+        "Raw performance remains available."
+    ]):
+
+        draw.text(
+            (540, 610 + index * 48),
+            line,
+            font=font(28),
+            fill=WHITE,
+            anchor="ma"
+        )
+
+
+# Adjusted Top 5
+
+image, draw = new_graphic(
+    "ADJUSTED KAD LEADERS",
+    "WEEKLY TOP 5",
+    ORANGE
+)
+
+if complete_reference:
+
+    top = ranked[:5]
+
+    maximum = max(
+        p["adjusted_kad"] for p in top
+    ) or 1
+
+    for index, player in enumerate(top):
+
+        y = 370 + index * 146
+        color = GOLD if index == 0 else ORANGE
+
+        draw.rounded_rectangle(
+            (60, y, 1020, y + 132),
+            radius=18,
+            fill=PANEL
+        )
+
+        draw.text(
+            (88, y + 20),
+            str(player["adjusted_rank"]),
+            font=font(52, True),
+            fill=color
+        )
+
+        draw.text(
+            (175, y + 16),
+            player["name"],
+            font=fitted_font(
+                draw, player["name"], 38, 570
+            ),
+            fill=WHITE
+        )
+
+        draw.text(
+            (990, y + 18),
+            f"{player['adjusted_kad']:.3f}",
+            font=font(40, True),
+            fill=color,
+            anchor="ra"
+        )
+
+        detail = (
+            f"Raw KAD {player['kad']:.2f}"
+            f" | Penalty {player['penalty_pct']:.1f}%"
+        )
+
+        draw.text(
+            (175, y + 65),
+            detail,
+            font=font(24),
+            fill=MUTED
+        )
+
+        draw.rounded_rectangle(
+            (175, y + 105, 985, y + 116),
+            radius=5,
+            fill=TRACK
+        )
+
+        bar = int(
+            810 * player["adjusted_kad"] / maximum
+        )
+
+        if bar > 0:
+            draw.rounded_rectangle(
+                (175, y + 105, 175 + bar, y + 116),
+                radius=min(5, bar // 2),
+                fill=color
+            )
+
+else:
+    unavailable(draw)
+
+adjusted_footer(draw)
+
+image.save(
+    output / "FIRE_Top5_AdjustedKAD.png",
+    optimize=True
+)
+
+print("CREATED: FIRE_Top5_AdjustedKAD.png")
+
+
+# Individual awards use validated report results.
+
+players_by_id = {
+    p["account_id"]: p
+    for p in report["players"]
+}
+
+def award_graphic(title, award, filename, accent):
+
+    image, draw = new_graphic(
+        title,
+        "WEEKLY FIRE AWARDS",
+        accent
+    )
+
+    if not award or not complete_reference:
+
+        unavailable(draw)
+
+    else:
+
+        player = players_by_id[award["account_id"]]
+        name = award["name"]
+
+        draw.rounded_rectangle(
+            (60, 380, 1020, 1100),
+            radius=24,
+            fill=PANEL,
+            outline=accent,
+            width=3
+        )
+
+        draw.text(
+            (540, 425),
+            name,
+            font=fitted_font(draw, name, 66, 880),
+            fill=WHITE,
+            anchor="ma"
+        )
+
+        draw.text(
+            (540, 520),
+            f"{award['adjusted_kad']:.3f}",
+            font=font(132, True),
+            fill=accent,
+            anchor="ma"
+        )
+
+        draw.text(
+            (540, 670),
+            "ADJUSTED KAD",
+            font=font(32, True),
+            fill=MUTED,
+            anchor="ma"
+        )
+
+        metrics = [
+            ("MATCHES", str(player["rounds"])),
+            ("RAW KAD", f"{player['kad']:.2f}"),
+            (
+                "REFERENCE BOTS",
+                f"{award['reference_bot_pct']:.1f}%"
+            ),
+            (
+                "REFERENCE STRIKES",
+                str(award["reference_strikes"])
+            ),
+            (
+                "SCORE PENALTY",
+                f"{award['penalty_pct']:.1f}%"
+            )
+        ]
+
+        for index, (label, value) in enumerate(metrics):
+
+            y = 745 + index * 62
+
+            draw.text(
+                (105, y),
+                label,
+                font=font(27, True),
+                fill=MUTED
+            )
+
+            draw.text(
+                (975, y),
+                value,
+                font=font(32, True),
+                fill=accent,
+                anchor="ra"
+            )
+
+    adjusted_footer(draw)
+
+    image.save(
+        output / filename,
+        optimize=True
+    )
+
+    print(f"CREATED: {filename}")
+
+
+award_graphic(
+    "FIRE MVP",
+    adjusted.get("highest_adjusted_kad"),
+    "FIRE_MVP.png",
+    GOLD
+)
+
+award_graphic(
+    "THE EXTINGUISHER",
+    adjusted.get("extinguisher"),
+    "FIRE_Extinguisher.png",
+    RED
+)
+
 print(f"Reporting week: {report['period_start']}")
 print(f"Qualified players: {len(eligible)}")
-print(f"Graphics generated: {len(categories)}")
+print(f"Graphics generated: {len(categories) + 3}")
 print(f"Output: {output}")
 print("PNG GENERATION COMPLETE")

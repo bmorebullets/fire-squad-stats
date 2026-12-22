@@ -1,0 +1,107 @@
+{
+  "source": "PUBGClans.net",
+  "period_start": "2026-12-14",
+  "period_end": "2026-12-20",
+  "game_mode": "squad",
+  "mode": "unranked",
+  "observed_at": "2026-12-22T04:40:13.825258+00:00",
+  "timestamp_basis": "local_snapshot_file_mtime",
+  "status": "provisional",
+  "players": {
+    "account.55c4b5c382ed45369a78ffb4f2a6d3ee": {
+      "bot_pct": 37.0,
+      "strikes": 3,
+      "ban_type": "Innocent"
+    },
+    "account.3da782dc485e4abe96491d540b4fddaa": {
+      "bot_pct": 3.0,
+      "strikes": 1,
+      "ban_type": "Innocent"
+    },
+    "account.6b94299af1784bc4b0f192c0ba137a99": {
+      "bot_pct": 4.0,
+      "strikes": 0,
+      "ban_type": "Innocent"
+    },
+    "account.b4b609535b5e4844ae4cd30cff77e6ae": {
+      "bot_pct": 60.0,
+      "strikes": 3,
+      "ban_type": "Innocent"
+    },
+    "account.7c4b6ab39b5d4732b7b99ad9f55c4172": {
+      "bot_pct": 5.0,
+      "strikes": 0,
+      "ban_type": "Innocent"
+    },
+    "account.c6e21087995d46928477e432b7718ce4": {
+      "bot_pct": 0.0,
+      "strikes": 1,
+      "ban_type": "Innocent"
+    },
+    "account.673e8de89b5646cc980915377f813203": {
+      "bot_pct": 4.0,
+      "strikes": 0,
+      "ban_type": "Innocent"
+    },
+    "account.5c238e6af3e04836b319e12147103776": {
+      "bot_pct": 5.0,
+      "strikes": 1,
+      "ban_type": "Innocent"
+    },
+    "account.8d3fd086dc3f43f9b75bd50f447206b5": {
+      "bot_pct": 4.0,
+      "strikes": 0,
+      "ban_type": "Innocent"
+    },
+    "account.204e01a874154cba8c1082f4869db415": {
+      "bot_pct": 15.0,
+      "strikes": 1,
+      "ban_type": "Innocent"
+    },
+    "account.b6294cbba15f46ed8f326b7ec4c2b9ea": {
+      "bot_pct": 9.0,
+      "strikes": 0,
+      "ban_type": "Innocent"
+    },
+    "account.426f5dc5919a452cbe40519dfe2a5dbe": {
+      "bot_pct": 9.0,
+      "strikes": 2,
+      "ban_type": "Innocent"
+    },
+    "account.5df2819967da48d48e6d499dc3c638b4": {
+      "bot_pct": 5.0,
+      "strikes": 2,
+      "ban_type": "Innocent"
+    },
+    "account.f16a5c41565f473eacd10f86e2ae10f0": {
+      "bot_pct": 5.0,
+      "strikes": 2,
+      "ban_type": "Innocent"
+    },
+    "account.a2c33cdfead9427097d8103b1524f57d": {
+      "bot_pct": 0.0,
+      "strikes": 0,
+      "ban_type": "Innocent"
+    },
+    "account.c91327237bd04789ae8c8678d6e13df8": {
+      "bot_pct": 8.0,
+      "strikes": 0,
+      "ban_type": "Innocent"
+    },
+    "account.7dbfaa8c6499437cbd339009967a8d94": {
+      "bot_pct": 9.0,
+      "strikes": 2,
+      "ban_type": "Innocent"
+    },
+    "account.b3936322a3764e2580704c9a97b0c57c": {
+      "bot_pct": 26.0,
+      "strikes": 3,
+      "ban_type": "Innocent"
+    },
+    "account.5b772d2f045b4115986440847c1d3aac": {
+      "bot_pct": 3.0,
+      "strikes": 0,
+      "ban_type": "Innocent"
+    }
+  }
+}

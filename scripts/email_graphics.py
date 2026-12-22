@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import json
 import os
 import ssl
@@ -42,7 +42,10 @@ expected = [
     "FIRE_Top5_Kills.png",
     "FIRE_Top5_Assists.png",
     "FIRE_Top5_ADR.png",
-    "FIRE_Top5_KAD.png"
+    "FIRE_Top5_KAD.png",
+    "FIRE_Top5_AdjustedKAD.png",
+    "FIRE_MVP.png",
+    "FIRE_Extinguisher.png"
 ]
 
 attachments = []
@@ -82,9 +85,44 @@ period = (
     f"{week_end:%B} {week_end.day}, {week_end.year}"
 )
 
-subject = f"FIRE Squad Weekly Top 5 | {period}"
+subject = f"FIRE Squad Weekly Stats and Awards | {period}"
 
 summary = report["summary"]
+
+adjusted = report.get("adjusted_rankings") or {}
+
+def describe_award(award):
+    if not award:
+        return "Unavailable - complete reference data required"
+
+    return (
+        f"{award['name']} | "
+        f"Adjusted KAD: {award['adjusted_kad']:.3f} | "
+        f"Penalty: {award['penalty_pct']:.1f}%"
+    )
+
+mvp = describe_award(
+    adjusted.get("highest_adjusted_kad")
+)
+
+extinguisher = describe_award(
+    adjusted.get("extinguisher")
+)
+
+reference_status = adjusted.get(
+    "status", "missing_reference"
+).replace("_", " ").upper()
+
+reference_time = (
+    adjusted.get("reference_observed_at")
+    or "Unavailable"
+)
+
+reference_notes = "\n".join(
+    adjusted.get("warnings") or [
+        "No adjusted ranking reference available."
+    ]
+)
 
 body = f"""FIRE SQUAD WEEKLY PERFORMANCE REPORT
 
@@ -105,7 +143,15 @@ Clan ADR: {summary['adr']:.2f}
 Clan KAD: {summary['kad']:.2f}
 Win rate: {summary['win_pct']:.2f}%
 
-ATTACHED LEADERBOARDS
+WEEKLY FIRE AWARDS
+
+FIRE MVP: {mvp}
+The Extinguisher: {extinguisher}
+
+Adjusted ranking status: {reference_status}
+Reference snapshot: {reference_time}
+
+ATTACHED GRAPHICS
 
 1. Most Active
 2. Victory Leaders
@@ -113,7 +159,10 @@ ATTACHED LEADERBOARDS
 4. Top Eliminators
 5. Top Wingmen
 6. Heavy Hitters
-7. Overall Performance
+7. Raw KAD Leaders
+8. Adjusted KAD Leaders
+9. FIRE MVP
+10. The Extinguisher
 
 LIVE DASHBOARD
 
@@ -122,7 +171,11 @@ https://bmorebullets.github.io/fire-squad-stats/
 DATA NOTES
 
 Statistics are based on individual player appearances.
-Bot-related ranking adjustments are pending validation.
+Raw leaderboards do not include bot penalties.
+Adjusted rankings use FIRE Squad scoring rules.
+Reference strikes are not official PUBG bans.
+
+{reference_notes}
 
 Generated automatically by FIRE Squad Stats.
 """

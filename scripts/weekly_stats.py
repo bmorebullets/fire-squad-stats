@@ -5,6 +5,7 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from weekly_bot_stats import add_bot_statistics
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "fire_squad.db"
@@ -149,6 +150,15 @@ for member in roster["members"]:
 
     players.append(player)
 
+adjusted_summary = add_bot_statistics(
+    conn,
+    players,
+    period_start,
+    period_end,
+    start_sql,
+    end_sql
+)
+
 players.sort(
     key=lambda p: (
         not p["eligible"],
@@ -211,6 +221,7 @@ report = {
             divide(total_wins, total_rounds) * 100, 2
         )
     },
+    "adjusted_rankings": adjusted_summary,
     "players": players
 }
 

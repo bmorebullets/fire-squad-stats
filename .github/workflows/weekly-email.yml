@@ -1,4 +1,4 @@
-﻿name: FIRE Squad Weekly Email
+name: FIRE Squad Weekly Email
 
 on:
   workflow_dispatch:
@@ -136,7 +136,7 @@ jobs:
           record = {
               "report_week": week,
               "smtp_accepted_at": datetime.now(timezone.utc).isoformat(),
-              "attachments": 7,
+              "attachments": 10,
               "workflow_run_id": os.environ["GITHUB_RUN_ID"],
               "status": "smtp_accepted"
           }

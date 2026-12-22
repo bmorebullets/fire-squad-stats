@@ -9,6 +9,11 @@ import urllib.error
 from pathlib import Path
 from datetime import datetime, timezone
 
+from bot_stats import (
+    initialize_bot_database,
+    store_bot_stats
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "fire_squad.db"
 ROSTER_PATH = ROOT / "data" / "roster.json"
@@ -106,6 +111,7 @@ def initialize_database(connection):
         ON player_matches(account_id);
     """)
 
+    initialize_bot_database(connection)
     connection.commit()
 
 
@@ -224,6 +230,18 @@ def collect_player(connection, member, clan_id):
                 participant.get("timeSurvived", 0),
                 participant.get("winPlace")
             ))
+
+            try:
+                store_bot_stats(
+                    connection,
+                    match_id,
+                    payload
+                )
+            except (ValueError, TypeError, AttributeError, KeyError) as error:
+                print(
+                    f"WARNING: Bot classification unavailable "
+                    f"for {match_id}: {error}"
+                )
 
             connection.commit()
             added += 1

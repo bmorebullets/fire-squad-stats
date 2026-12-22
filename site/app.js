@@ -7,7 +7,8 @@ const state = {
     report: null,
     comparison: null,
     history: [],
-    sortKey: "rank",
+    rankingMode: "adjusted",
+    sortKey: "display_rank",
     sortDirection: 1,
     selectedPlayer: null,
     requestId: 0
@@ -108,7 +109,7 @@ function renderSummary() {
             `${r.minimum_matches}-round minimum`
         ),
         card(
-            "Weekly leader",
+            "Raw KAD leader",
             leader ? leader.name : "None",
             leader ? `${number(leader.kad, 2)} KAD` : ""
         ),
@@ -121,7 +122,91 @@ function renderSummary() {
     ].join("");
 }
 
+function percent(value, digits = 2) {
+    return value == null ? "-" : `${number(value, digits)}%`;
+}
+
+function adjustedAvailable() {
+    return state.report?.players.some(
+        p => p.adjusted_rank != null
+    ) ?? false;
+}
+
+
+function renderAwards() {
+    const summary = state.report.adjusted_rankings;
+    const selector = $("ranking-mode");
+    const available = adjustedAvailable();
+
+    selector.options[0].disabled = !available;
+
+    if (!available) {
+        state.rankingMode = "raw";
+    }
+
+    selector.value = state.rankingMode;
+
+    const mvp = summary?.highest_adjusted_kad;
+    const last = summary?.extinguisher;
+
+    $("fire-awards").innerHTML = [
+        card(
+            "FIRE MVP",
+            mvp?.name ?? "Unavailable",
+            mvp
+                ? `${number(mvp.adjusted_kad, 3)} adjusted KAD`
+                : "Complete reference coverage required"
+        ),
+        card(
+            "The Extinguisher",
+            last?.name ?? "Unavailable",
+            last
+                ? `${number(last.adjusted_kad, 3)} adjusted KAD | ${percent(last.penalty_pct, 1)} penalty`
+                : "Complete reference coverage required"
+        )
+    ].join("");
+
+    const notes = [];
+
+    if (summary?.status === "provisional") {
+        notes.push("PROVISIONAL AWARDS");
+    } else if (summary?.status === "incomplete_reference") {
+        notes.push("Incomplete reference coverage. Awards withheld.");
+    } else if (!summary || summary.status === "missing_reference") {
+        notes.push("No reference snapshot available for this week.");
+    }
+
+    if (summary?.reference_observed_at) {
+        notes.push(
+            "Reference snapshot: " +
+            new Date(summary.reference_observed_at)
+                .toLocaleString("en-US", {
+                    timeZone: "America/New_York",
+                    timeZoneName: "short"
+                })
+        );
+    }
+
+    if (summary?.reference_source) {
+        notes.push(
+            "Reference source: " + summary.reference_source
+        );
+    }
+
+    notes.push(...(summary?.warnings || []));
+
+    $("award-note").textContent = notes.join(" | ");
+}
+
 function renderLeaderboard() {
+    if (!state.report) return;
+
+    const adjusted =
+        state.rankingMode === "adjusted" && adjustedAvailable();
+
+    $("leaderboard").dataset.rankingMode =
+        adjusted ? "adjusted" : "raw";
+
     const search = $("player-search").value
         .trim().toLowerCase();
 
@@ -134,6 +219,12 @@ function renderLeaderboard() {
 
     let players = state.report.players.map(p => ({
         ...p,
+        display_rank: adjusted
+            ? p.adjusted_rank ?? null
+            : p.rank,
+        display_eligible: adjusted
+            ? p.adjusted_rank != null
+            : p.eligible,
         rank_change:
             changes.get(p.account_id)?.rank_change ?? null,
         kad_change:
@@ -147,11 +238,11 @@ function renderLeaderboard() {
             return false;
         }
 
-        if (filter === "qualified" && !p.eligible) {
+        if (filter === "qualified" && !p.display_eligible) {
             return false;
         }
 
-        if (filter === "unqualified" && p.eligible) {
+        if (filter === "unqualified" && p.display_eligible) {
             return false;
         }
 
@@ -174,8 +265,14 @@ function renderLeaderboard() {
     });
 
     $("leaderboard-body").innerHTML = players.map(p => {
+        const awards = state.report.adjusted_rankings;
+
         const classes = [
-            p.eligible ? "" : "unqualified",
+            awards?.highest_adjusted_kad?.account_id === p.account_id
+                ? "mvp-row" : "",
+            awards?.extinguisher?.account_id === p.account_id
+                ? "extinguisher-row" : "",
+            p.display_eligible ? "" : "unqualified",
             p.name.toLowerCase() === "bmorebullets"
                 ? "highlight" : ""
         ].join(" ");
@@ -192,7 +289,9 @@ function renderLeaderboard() {
 
         return `
             <tr class="${classes}">
+
                 <td>${p.rank ?? "-"}</td>
+                <td>${p.adjusted_rank ?? "-"}</td>
                 <td>
                     <button class="player-link"
                         data-player="${escapeHTML(p.account_id)}">
@@ -206,6 +305,13 @@ function renderLeaderboard() {
                 <td>${number(p.assists)}</td>
                 <td>${number(p.adr, 2)}</td>
                 <td class="kad">${number(p.kad, 2)}</td>
+                <td class="kad">${number(p.adjusted_kad, 3)}</td>
+                <td>${percent(p.official_weekly_bot_pct)}</td>
+                <td>${percent(p.reference_bot_pct)}</td>
+                <td>${number(p.reference_strikes)}</td>
+                <td class="${p.penalty_pct > 0 ? "negative" : ""}">
+                    ${percent(p.penalty_pct, 1)}
+                </td>
                 <td class="${changeClass(p.rank_change)}">
                     ${movement}
                 </td>
@@ -218,7 +324,7 @@ function renderLeaderboard() {
 
     if (!players.length) {
         $("leaderboard-body").innerHTML =
-            '<tr><td colspan="11">No matching players.</td></tr>';
+            '<tr><td colspan="17">No matching players.</td></tr>';
     }
 
     document.querySelectorAll("[data-player]")
@@ -276,7 +382,13 @@ function renderPlayer() {
 
     $("player-details").innerHTML = [
         card("Player", p.name),
-        card("Rank", p.rank ?? "Unqualified"),
+        card("Raw rank", p.rank ?? "Unqualified"),
+        card("Adjusted rank", p.adjusted_rank ?? "Unavailable"),
+        card("Adjusted KAD", number(p.adjusted_kad, 3)),
+        card("API weekly bot percentage", percent(p.official_weekly_bot_pct)),
+        card("PUBGClans bot percentage", percent(p.reference_bot_pct)),
+        card("Reference strikes", number(p.reference_strikes)),
+        card("Bot penalty", percent(p.penalty_pct, 1)),
         card("Rounds", number(p.rounds)),
         card("KAD", number(p.kad, 2)),
         card("ADR", number(p.adr, 2)),
@@ -393,6 +505,7 @@ function renderComparison() {
 
 function renderWarnings() {
     const warnings = new Set([
+        ...(state.report.adjusted_rankings?.warnings || []),
         ...(state.report.roster_warnings || []),
         ...(state.comparison?.warnings || []),
         ...(state.manifest.collection?.warnings || [])
@@ -467,7 +580,12 @@ async function selectWeek(date) {
     state.report = report;
     state.comparison = comparison;
 
+    state.rankingMode = adjustedAvailable() ? "adjusted" : "raw";
+    state.sortKey = "display_rank";
+    state.sortDirection = 1;
+
     renderSummary();
+    renderAwards();
     renderLeaderboard();
     renderPlayerSelector();
     renderPlayer();
@@ -506,6 +624,13 @@ async function initialize() {
         selectWeek(event.target.value).catch(showError);
     });
 
+    $("ranking-mode").addEventListener("change", event => {
+        state.rankingMode = event.target.value;
+        state.sortKey = "display_rank";
+        state.sortDirection = 1;
+        renderLeaderboard();
+    });
+
     $("player-search").addEventListener(
         "input", renderLeaderboard
     );
@@ -529,7 +654,7 @@ async function initialize() {
                 } else {
                     state.sortKey = key;
                     state.sortDirection =
-                        ["rank", "name"].includes(key)
+                        ["rank", "display_rank", "adjusted_rank", "name"].includes(key)
                             ? 1 : -1;
                 }
 

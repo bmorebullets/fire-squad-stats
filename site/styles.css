@@ -365,3 +365,122 @@ footer {
         max-width: 100%;
     }
 }
+
+
+/* FIRE adjusted rankings */
+
+#leaderboard {
+    min-width: 1500px;
+}
+
+#fire-awards .stat-value {
+    overflow-wrap: anywhere;
+    font-size: 1.35rem;
+}
+
+.scoring-method {
+    margin: 16px 0;
+    padding: 16px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+.scoring-method summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.scoring-method p {
+    margin: 12px 0;
+}
+
+
+/* FIRE dashboard layout refinements */
+
+.container,
+.header-inner {
+    width: calc(100% - 48px);
+    max-width: 1800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#leaderboard {
+    width: 100%;
+    min-width: 1450px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+#leaderboard th:nth-child(3),
+#leaderboard td:nth-child(3) {
+    text-align: left;
+    min-width: 150px;
+}
+
+#leaderboard .player-link {
+    text-align: left;
+    white-space: nowrap;
+}
+
+#leaderboard[data-ranking-mode="raw"] td:nth-child(1),
+#leaderboard[data-ranking-mode="adjusted"] td:nth-child(2) {
+    color: #f97316;
+    font-weight: 700;
+}
+
+#fire-awards .stat-card:first-child {
+    border-top: 3px solid #fbbf24;
+}
+
+#fire-awards .stat-card:last-child {
+    border-top: 3px solid #ef4444;
+}
+
+#fire-awards .stat-card:first-child .stat-value {
+    color: #fbbf24;
+}
+
+#fire-awards .stat-card:last-child .stat-value {
+    color: #f87171;
+}
+
+#award-note {
+    padding: 12px;
+    margin-top: 16px;
+    border-left: 3px solid #fbbf24;
+    background: rgba(251, 191, 36, 0.06);
+    color: #d8dbe0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+#leaderboard tr.mvp-row td:first-child {
+    border-left: 3px solid #fbbf24;
+}
+
+#leaderboard tr.extinguisher-row td:first-child {
+    border-left: 3px solid #ef4444;
+}
+
+#leaderboard tr.mvp-row .player-link {
+    color: #fbbf24;
+}
+
+#leaderboard tr.extinguisher-row .player-link {
+    color: #f87171;
+}
+
+@media (max-width: 768px) {
+    .container,
+    .header-inner {
+        width: calc(100% - 24px);
+    }
+
+    #fire-awards {
+        grid-template-columns: 1fr;
+    }
+}

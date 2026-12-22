@@ -45,9 +45,19 @@
     <section id="summary-cards" class="summary-grid"></section>
 
     <section class="panel">
+        <h2>Weekly FIRE Awards</h2>
+        <div id="fire-awards" class="summary-grid"></div>
+        <p id="award-note" class="section-note"></p>
+    </section>
+
+    <section class="panel">
         <div class="panel-header">
             <h2>Weekly Leaderboard</h2>
             <div class="controls">
+                <select id="ranking-mode" aria-label="Ranking method">
+                    <option value="adjusted">Adjusted ranking</option>
+                    <option value="raw">Raw ranking</option>
+                </select>
                 <input id="player-search"
                        type="search"
                        placeholder="Search players"
@@ -70,7 +80,9 @@
             <table id="leaderboard">
                 <thead>
                     <tr>
-                        <th data-sort="rank">Rank</th>
+
+                        <th data-sort="rank">Raw rank</th>
+                        <th data-sort="adjusted_rank">Adj. rank</th>
                         <th data-sort="name">Player</th>
                         <th data-sort="rounds">Rounds</th>
                         <th data-sort="wins">Wins</th>
@@ -78,8 +90,13 @@
                         <th data-sort="kills">Kills</th>
                         <th data-sort="assists">Assists</th>
                         <th data-sort="adr">ADR</th>
-                        <th data-sort="kad">KAD</th>
-                        <th data-sort="rank_change">Rank +/-</th>
+                        <th data-sort="kad">Raw KAD</th>
+                        <th data-sort="adjusted_kad">Adj. KAD</th>
+                        <th data-sort="official_weekly_bot_pct">API Weekly Bot %</th>
+                        <th data-sort="reference_bot_pct">PUBGClans Bot %</th>
+                        <th data-sort="reference_strikes">Ref. Strikes</th>
+                        <th data-sort="penalty_pct">Penalty</th>
+                        <th data-sort="rank_change">Raw rank +/-</th>
                         <th data-sort="kad_change">KAD +/-</th>
                     </tr>
                 </thead>
@@ -115,6 +132,36 @@
 
     <section class="panel">
         <h2>Data Quality and Coverage</h2>
+
+        <details class="scoring-method">
+            <summary>FIRE adjusted ranking methodology</summary>
+
+            <p>Adjusted KAD = raw KAD x bot multiplier x strike multiplier.</p>
+
+            <p>Bot percentage multipliers:
+            0-12% = 1.00;
+            above 12-20% = 0.75;
+            above 20-40% = 0.50;
+            above 40-60% = 0.25;
+            above 60% = 0.10.</p>
+
+            <p>Strike multipliers:
+            0 = 1.00;
+            1 = 0.90;
+            2 = 0.70;
+            3 or more = 0.10.</p>
+
+            <p>Reference bot percentages and strikes originate
+            from PUBGClans.net. Weekly bot percentages are
+            independently calculated using official PUBG match data.</p>
+
+            <p>Missing reference data does not result in a zero
+            penalty or an adjusted ranking. Reference strikes
+            are not official PUBG account bans.</p>
+
+            <p>Historical awards using reference data collected
+            after the reporting period are provisional.</p>
+        </details>
         <div id="data-warnings"></div>
         <p class="section-note">
             KAD = (kills + assists + damage / 100) / rounds.

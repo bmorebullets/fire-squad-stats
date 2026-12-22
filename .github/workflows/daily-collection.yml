@@ -39,6 +39,9 @@ jobs:
       - name: Collect PUBG match statistics
         run: python scripts/collect.py
 
+      - name: Backfill missing bot statistics
+        run: python scripts/backfill_bots.py --max-matches 30 --max-seconds 300
+
       - name: Validate database
         run: python scripts/validate_database.py
 
@@ -82,6 +85,41 @@ jobs:
 
           if invalid:
               raise SystemExit("Non-official matches detected")
+
+          total = conn.execute(
+              "SELECT COUNT(*) FROM matches"
+          ).fetchone()[0]
+
+          covered = conn.execute(
+              "SELECT COUNT(*) FROM match_bot_stats"
+          ).fetchone()[0]
+
+          invalid_bots = conn.execute("""
+              SELECT COUNT(*)
+              FROM match_bot_stats
+              WHERE participant_count <= 0
+                 OR bot_count < 0
+                 OR human_count < 0
+                 OR participant_count <> bot_count + human_count
+                 OR ABS(
+                     bot_percentage -
+                     100.0 * bot_count / participant_count
+                 ) > 0.000001
+                 OR bot_heavy <> CASE
+                     WHEN bot_percentage > 80 THEN 1
+                     ELSE 0
+                 END
+          """).fetchone()[0]
+
+          if invalid_bots:
+              raise SystemExit("Invalid bot statistics detected")
+
+          coverage = covered / total * 100 if total else 0
+
+          print(f"Bot coverage: {covered}/{total} ({coverage:.2f}%)")
+
+          if covered != total:
+              print("WARNING: Bot data coverage is incomplete")
 
           print("All mandatory validation checks passed")
           conn.close()
