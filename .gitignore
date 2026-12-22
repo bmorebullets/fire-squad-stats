@@ -230,3 +230,6 @@ __marimo__/
 
 # Generated FIRE Squad website
 /dist/
+
+# Generated weekly PNG graphics
+/graphics/

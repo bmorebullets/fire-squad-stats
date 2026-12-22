@@ -1,0 +1,160 @@
+﻿name: FIRE Squad Weekly Email
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_mode:
+        description: Send a test email without recording production delivery
+        type: boolean
+        default: true
+  schedule:
+    - cron: '0 13 * * 1'
+    - cron: '0 14 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fire-squad-weekly-email
+  cancel-in-progress: false
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Determine reporting period
+        id: period
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          TEST_MODE: ${{ inputs.test_mode }}
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+
+          now = datetime.now(ZoneInfo("America/New_York"))
+          monday = now.date() - timedelta(days=now.weekday())
+          week = monday - timedelta(days=7)
+
+          manual = os.environ["EVENT_NAME"] == "workflow_dispatch"
+          test = manual and os.environ.get("TEST_MODE") == "true"
+
+          expected_cron = (
+              "0 13 * * 1"
+              if now.dst() == timedelta(hours=1)
+              else "0 14 * * 1"
+          )
+
+          proceed = manual or (
+              now.weekday() == 0
+              and os.environ.get("SCHEDULE") == expected_cron
+          )
+
+          marker = Path("data/email_delivery") / f"{week}.json"
+
+          if marker.exists() and not test:
+              proceed = False
+              print("Production email already delivered.")
+
+          if proceed:
+              report = Path("reports") / f"weekly_{week}.json"
+
+              if not report.exists():
+                  raise SystemExit(
+                      f"Expected weekly report missing: {report}"
+                  )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"week={week}", file=output)
+              print(f"proceed={str(proceed).lower()}", file=output)
+              print(f"test={str(test).lower()}", file=output)
+
+          print("Eastern time:", now)
+          print("Reporting week:", week)
+          print("Test mode:", test)
+          print("Proceed:", proceed)
+          PY
+
+      - name: Install graphics dependencies
+        if: steps.period.outputs.proceed == 'true'
+        run: python -m pip install Pillow
+
+      - name: Generate weekly PNG graphics
+        if: steps.period.outputs.proceed == 'true'
+        run: |
+          python scripts/generate_graphics.py \
+            --week-start "${{ steps.period.outputs.week }}"
+
+      - name: Validate email attachments
+        if: steps.period.outputs.proceed == 'true'
+        run: |
+          python scripts/email_graphics.py \
+            --week-start "${{ steps.period.outputs.week }}" \
+            --dry-run
+
+      - name: Send weekly email
+        if: steps.period.outputs.proceed == 'true'
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+        run: |
+          python scripts/email_graphics.py \
+            --week-start "${{ steps.period.outputs.week }}"
+
+      - name: Record successful production delivery
+        if: steps.period.outputs.proceed == 'true' && steps.period.outputs.test == 'false'
+        env:
+          REPORT_WEEK: ${{ steps.period.outputs.week }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          directory = Path("data/email_delivery")
+          directory.mkdir(parents=True, exist_ok=True)
+
+          week = os.environ["REPORT_WEEK"]
+
+          record = {
+              "report_week": week,
+              "smtp_accepted_at": datetime.now(timezone.utc).isoformat(),
+              "attachments": 7,
+              "workflow_run_id": os.environ["GITHUB_RUN_ID"],
+              "status": "smtp_accepted"
+          }
+
+          path = directory / f"{week}.json"
+
+          path.write_text(
+              json.dumps(record, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          print("Production delivery recorded.")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/email_delivery/
+          git commit -m "Record weekly FIRE Squad email delivery"
+          git pull --rebase origin main
+          git push origin main
