@@ -20,7 +20,7 @@ jobs:
     env:
       PUBG_API_KEY: ${{ secrets.PUBG_API_KEY }}
       ENABLE_ROSTER_DISCOVERY: '0'
-      ENABLE_MATCH_DISCOVERY: '0'
+      ENABLE_MATCH_DISCOVERY: '1'
       DISCOVERY_CACHE_KEY: ${{ secrets.DISCOVERY_CACHE_KEY }}
       PYTHONUNBUFFERED: '1'
 
