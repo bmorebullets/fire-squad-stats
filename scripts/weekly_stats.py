@@ -6,6 +6,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from weekly_bot_stats import add_bot_statistics
+from advanced_stats import calculate_advanced_stats
+from historical_stats import calculate_historical_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "fire_squad.db"
@@ -147,6 +149,23 @@ for member in roster["members"]:
         ),
         "_raw_kad": kad
     }
+
+    player.update(calculate_advanced_stats(
+        conn,
+        member["account_id"],
+        start_sql,
+        end_sql
+    ))
+
+    player.update(calculate_historical_stats(
+        conn,
+        member["account_id"],
+        datetime.fromisoformat(
+            start_sql.replace("Z", "+00:00")
+        ).astimezone(
+            ZoneInfo("America/New_York")
+        ).date()
+    ))
 
     players.append(player)
 
