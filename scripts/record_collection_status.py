@@ -3,9 +3,12 @@ import hashlib
 import json
 import os
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
+from backfill_teams import coverage
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "fire_squad.db"
@@ -73,10 +76,10 @@ def build_status():
             "Collection and report timestamps are inconsistent"
         )
 
-    with sqlite3.connect(
+    with closing(sqlite3.connect(
         DB_PATH.as_uri() + "?mode=ro",
         uri=True
-    ) as conn:
+    )) as conn:
 
         integrity = conn.execute(
             "PRAGMA integrity_check"
@@ -107,6 +110,37 @@ def build_status():
             "SELECT COUNT(*) FROM match_bot_stats"
         ).fetchone()[0]
 
+        team = coverage(conn)
+
+        if (
+            team["total_player_records"]
+            != player_matches
+        ):
+            raise ValueError(
+                "Team player record count mismatch"
+            )
+
+        if team["total_matches"] != unique_matches:
+            raise ValueError(
+                "Team match count mismatch"
+            )
+
+        if (
+            team["verified_assignments"]
+            + team["missing_assignments"]
+            != player_matches
+        ):
+            raise ValueError(
+                "Team assignment accounting mismatch"
+            )
+
+        if not player_matches:
+            team_status = "no_data"
+        elif team["missing_assignments"] == 0:
+            team_status = "complete"
+        else:
+            team_status = "incomplete"
+
     return {
         "schema_version": 1,
         "recorded_at": now.isoformat(),
@@ -129,6 +163,27 @@ def build_status():
             round(bot_matches / unique_matches * 100, 2)
             if unique_matches else None
         ),
+        "team_verified_assignments": (
+            team["verified_assignments"]
+        ),
+        "team_missing_assignments": (
+            team["missing_assignments"]
+        ),
+        "team_assignment_coverage_pct": (
+            team["assignment_coverage_pct"]
+            if player_matches else None
+        ),
+        "team_complete_matches": (
+            team["complete_matches"]
+        ),
+        "team_incomplete_matches": (
+            team["incomplete_matches"]
+        ),
+        "team_match_coverage_pct": (
+            team["complete_match_coverage_pct"]
+            if unique_matches else None
+        ),
+        "team_coverage_status": team_status,
         "earliest_match": earliest,
         "latest_match": latest,
         "active_members": roster["active_members"],

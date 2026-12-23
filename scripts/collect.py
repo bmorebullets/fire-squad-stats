@@ -7,6 +7,11 @@ import urllib.request
 import urllib.parse
 import urllib.error
 
+from team_stats import (
+    initialize_team_database,
+    store_team_assignment
+)
+
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -113,6 +118,7 @@ def initialize_database(connection):
     """)
 
     initialize_bot_database(connection)
+    initialize_team_database(connection)
     connection.commit()
 
 
@@ -248,6 +254,24 @@ def collect_player(connection, member, clan_id,
             except (ValueError, TypeError, AttributeError, KeyError) as error:
                 print(
                     f"WARNING: Bot classification unavailable "
+                    f"for {match_id}: {error}"
+                )
+
+            try:
+                store_team_assignment(
+                    connection,
+                    match_id,
+                    account_id,
+                    payload
+                )
+            except (
+                ValueError,
+                TypeError,
+                AttributeError,
+                KeyError
+            ) as error:
+                print(
+                    f"WARNING: Team assignment unavailable "
                     f"for {match_id}: {error}"
                 )
 

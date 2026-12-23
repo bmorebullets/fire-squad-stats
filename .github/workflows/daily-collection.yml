@@ -58,6 +58,9 @@ jobs:
       - name: Backfill missing bot statistics
         run: python scripts/backfill_bots.py --max-matches 30 --max-seconds 300
 
+      - name: Backfill missing team assignments
+        run: python scripts/backfill_teams.py --max-matches 30 --max-seconds 300
+
       - name: Validate database
         run: python scripts/validate_database.py
 
