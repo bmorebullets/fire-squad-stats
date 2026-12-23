@@ -131,5 +131,68 @@
     "name": "WoahBoul",
     "account_id": "account.204e01a874154cba8c1082f4869db415",
     "platform": "xbox"
+  },
+  {
+    "event": "roster_reconciled",
+    "observed_at": "2026-12-23T08:17:51.768253+00:00",
+    "source": "official_pubg_api_and_in_game_roster",
+    "membership_join_date": null,
+    "name": "ajleger300",
+    "account_id": "account.59990d5186a64d608f51822a7458bfed",
+    "platform": "xbox"
+  },
+  {
+    "event": "roster_reconciled",
+    "observed_at": "2026-12-23T08:17:51.768253+00:00",
+    "source": "official_pubg_api_and_in_game_roster",
+    "membership_join_date": null,
+    "name": "Doctor Venkman",
+    "account_id": "account.9f41a4f15877459e874b4110b3b576f8",
+    "platform": "xbox"
+  },
+  {
+    "event": "roster_reconciled",
+    "observed_at": "2026-12-23T08:17:51.768253+00:00",
+    "source": "official_pubg_api_and_in_game_roster",
+    "membership_join_date": null,
+    "name": "I FLIP THAT GAS",
+    "account_id": "account.cc2471c27b6d4f58a004f64b01a71471",
+    "platform": "xbox"
+  },
+  {
+    "event": "roster_reconciled",
+    "observed_at": "2026-12-23T08:17:51.768253+00:00",
+    "source": "official_pubg_api_and_in_game_roster",
+    "membership_join_date": null,
+    "name": "JimmyHoffa15090",
+    "account_id": "account.688d54a7e124474ab27d41cabfb8bdf4",
+    "platform": "xbox"
+  },
+  {
+    "event": "roster_reconciled",
+    "observed_at": "2026-12-23T08:17:51.768253+00:00",
+    "source": "official_pubg_api_and_in_game_roster",
+    "membership_join_date": null,
+    "name": "JustBlaze0249",
+    "account_id": "account.505ea7f4f09f4158b78c1863b786546e",
+    "platform": "xbox"
+  },
+  {
+    "event": "roster_reconciled",
+    "observed_at": "2026-12-23T08:17:51.768253+00:00",
+    "source": "official_pubg_api_and_in_game_roster",
+    "membership_join_date": null,
+    "name": "theBL4CKsheba13",
+    "account_id": "account.cc31ca10903748b19ad2973555d6a4eb",
+    "platform": "xbox"
+  },
+  {
+    "event": "roster_reconciled",
+    "observed_at": "2026-12-23T08:17:51.768253+00:00",
+    "source": "official_pubg_api_and_in_game_roster",
+    "membership_join_date": null,
+    "name": "theKINGCOBRA427",
+    "account_id": "account.2171547aaab24890b683d4ecdb01f33d",
+    "platform": "xbox"
   }
 ]

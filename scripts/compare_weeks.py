@@ -258,7 +258,8 @@ with csv_path.open(
 
     writer = csv.DictWriter(
         file,
-        fieldnames=list(comparisons[0].keys())
+        fieldnames=list(comparisons[0].keys()),
+        lineterminator="\n"
     )
 
     writer.writeheader()

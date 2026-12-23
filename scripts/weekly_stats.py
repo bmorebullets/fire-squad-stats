@@ -240,7 +240,8 @@ with csv_path.open(
 ) as file:
     writer = csv.DictWriter(
         file,
-        fieldnames=list(players[0].keys())
+        fieldnames=list(players[0].keys()),
+        lineterminator="\n"
     )
     writer.writeheader()
     writer.writerows(players)

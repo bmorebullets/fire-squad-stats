@@ -1,20 +1,27 @@
-rank,name,account_id,platform,eligible,rounds,wins,win_pct,top10,kills,assists,damage,adr,kpr,apr,kad,knocks,revives,headshots,headshot_pct,longest_kill_m,avg_survival_min
-1,DIONYSUS 83,account.5c238e6af3e04836b319e12147103776,xbox,True,26,1,3.85,14,70,25,8466.03,325.62,2.69,0.96,6.91,53,16,17,24.29,220.9,14.48
-2,Dr flox,account.5df2819967da48d48e6d499dc3c638b4,xbox,True,47,4,8.51,21,84,43,12326.96,262.28,1.79,0.91,5.32,75,22,20,23.81,306.09,12.6
-3,DurddyDan,account.426f5dc5919a452cbe40519dfe2a5dbe,xbox,True,63,4,6.35,35,118,54,16081.82,255.27,1.87,0.86,5.28,101,39,29,24.58,242.77,14.63
-4,GuardOfEdenX,account.55c4b5c382ed45369a78ffb4f2a6d3ee,xbox,True,73,6,8.22,27,132,32,16387.37,224.48,1.81,0.44,4.49,100,11,27,20.45,214.26,12.15
-5,TwoPuffz,account.f16a5c41565f473eacd10f86e2ae10f0,xbox,True,29,1,3.45,14,35,28,4984.24,171.87,1.21,0.97,3.89,31,16,10,28.57,347.57,12.55
-6,WINGMAN3474,account.b3936322a3764e2580704c9a97b0c57c,xbox,True,36,5,13.89,14,49,8,6877.24,191.03,1.36,0.22,3.49,31,9,10,20.41,436.43,13.13
-7,bmorebullets,account.b6294cbba15f46ed8f326b7ec4c2b9ea,xbox,True,28,1,3.57,11,29,16,4939.91,176.43,1.04,0.57,3.37,29,10,4,13.79,118.82,14.15
-8,FishY Aliz,account.7c4b6ab39b5d4732b7b99ad9f55c4172,xbox,True,27,3,11.11,16,25,18,4360.58,161.5,0.93,0.67,3.21,27,9,1,4.0,237.83,15.12
-9,Johnwick669,account.673e8de89b5646cc980915377f813203,xbox,True,35,0,0.0,16,28,13,6085.74,173.88,0.8,0.37,2.91,33,8,8,28.57,224.05,10.86
-10,dee3ed,account.3da782dc485e4abe96491d540b4fddaa,xbox,True,25,2,8.0,15,22,8,4039.73,161.59,0.88,0.32,2.82,28,13,6,27.27,498.47,14.23
-,WoahBoul,account.204e01a874154cba8c1082f4869db415,xbox,False,5,0,0.0,1,8,5,1033.53,206.71,1.6,1.0,4.67,9,1,1,12.5,55.35,11.33
-,NO WAY 85,account.c91327237bd04789ae8c8678d6e13df8,xbox,False,10,0,0.0,1,15,2,2069.96,207.0,1.5,0.2,3.77,9,0,5,33.33,220.85,8.28
-,TallishQuasar32,account.7dbfaa8c6499437cbd339009967a8d94,xbox,False,16,0,0.0,7,16,8,2350.11,146.88,1.0,0.5,2.97,12,5,7,43.75,218.02,15.14
-,iVagiterian,account.8d3fd086dc3f43f9b75bd50f447206b5,xbox,False,5,0,0.0,1,3,1,633.05,126.61,0.6,0.2,2.07,5,1,2,66.67,37.53,8.48
-,BoofannyH,account.b4b609535b5e4844ae4cd30cff77e6ae,xbox,False,7,1,14.29,6,3,1,591.16,84.45,0.43,0.14,1.42,0,4,0,0.0,75.3,16.85
-,cberhow,account.5b772d2f045b4115986440847c1d3aac,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0
-,KN1FER101,account.a2c33cdfead9427097d8103b1524f57d,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0
-,Mumbles8Tre,account.c6e21087995d46928477e432b7718ce4,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0
-,WallieNeWman9,account.6b94299af1784bc4b0f192c0ba137a99,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0
+rank,name,account_id,platform,eligible,rounds,wins,win_pct,top10,kills,assists,damage,adr,kpr,apr,kad,knocks,revives,headshots,headshot_pct,longest_kill_m,avg_survival_min,scoring_version,raw_kad,reference_bot_pct,reference_strikes,bot_multiplier,strike_multiplier,combined_multiplier,penalty_pct,adjusted_kad,adjusted_eligible,adjustment_status,official_bot_source,official_weekly_bot_pct,official_weekly_weighted_bot_pct,official_weekly_bot_heavy_matches,official_weekly_bot_covered_matches,official_weekly_bot_coverage_pct,reference_source,reference_observed_at,reference_game_mode,reference_ban_type,reference_status,adjusted_rank
+1,DIONYSUS 83,account.5c238e6af3e04836b319e12147103776,xbox,True,26,1,3.85,14,70,25,8466.03,325.62,2.69,0.96,6.91,53,16,17,24.29,220.9,14.48,1.0,6.910009850000001,,,,,,,,False,missing_reference_data,PUBG API,4.03,4.01,0,26,100.0,,,,,missing,
+2,Dr flox,account.5df2819967da48d48e6d499dc3c638b4,xbox,True,47,4,8.51,21,84,43,12326.96,262.28,1.79,0.91,5.32,75,22,20,23.81,306.09,12.6,1.0,5.32488464,,,,,,,,False,missing_reference_data,PUBG API,8.69,8.49,0,47,100.0,,,,,missing,
+3,DurddyDan,account.426f5dc5919a452cbe40519dfe2a5dbe,xbox,True,63,4,6.35,35,118,54,16081.82,255.27,1.87,0.86,5.28,101,39,29,24.58,242.77,14.63,1.0,5.282828847460317,,,,,,,,False,missing_reference_data,PUBG API,7.14,7.31,0,63,100.0,,,,,missing,
+4,GuardOfEdenX,account.55c4b5c382ed45369a78ffb4f2a6d3ee,xbox,True,73,6,8.22,27,132,32,16387.37,224.48,1.81,0.44,4.49,100,11,27,20.45,214.26,12.15,1.0,4.491420906986301,,,,,,,,False,missing_reference_data,PUBG API,13.66,13.39,1,73,100.0,,,,,missing,
+5,TwoPuffz,account.f16a5c41565f473eacd10f86e2ae10f0,xbox,True,29,1,3.45,14,35,28,4984.24,171.87,1.21,0.97,3.89,31,16,10,28.57,347.57,12.55,1.0,3.8911182958620687,,,,,,,,False,missing_reference_data,PUBG API,4.64,4.63,0,29,100.0,,,,,missing,
+6,JimmyHoffa15090,account.688d54a7e124474ab27d41cabfb8bdf4,xbox,True,20,1,5.0,10,23,12,3646.74,182.34,1.15,0.6,3.57,24,13,9,39.13,385.66,12.46,1.0,3.5733705220000003,,,,,,,,False,missing_reference_data,PUBG API,10.1,10.46,1,20,100.0,,,,,missing,
+7,WINGMAN3474,account.b3936322a3764e2580704c9a97b0c57c,xbox,True,36,5,13.89,14,49,8,6877.24,191.03,1.36,0.22,3.49,31,9,10,20.41,436.43,13.13,1.0,3.4936767180555552,,,,,,,,False,missing_reference_data,PUBG API,11.95,11.14,1,36,100.0,,,,,missing,
+8,bmorebullets,account.b6294cbba15f46ed8f326b7ec4c2b9ea,xbox,True,28,1,3.57,11,29,16,4939.91,176.43,1.04,0.57,3.37,29,10,4,13.79,118.82,14.15,1.0,3.371396772857143,,,,,,,,False,missing_reference_data,PUBG API,6.99,7.25,0,28,100.0,,,,,missing,
+9,FishY Aliz,account.7c4b6ab39b5d4732b7b99ad9f55c4172,xbox,True,27,3,11.11,16,25,18,4360.58,161.5,0.93,0.67,3.21,27,9,1,4.0,237.83,15.12,1.0,3.2076232111111107,,,,,,,,False,missing_reference_data,PUBG API,7.19,6.18,0,27,100.0,,,,,missing,
+10,Johnwick669,account.673e8de89b5646cc980915377f813203,xbox,True,35,0,0.0,16,28,13,6085.74,173.88,0.8,0.37,2.91,33,8,8,28.57,224.05,10.86,1.0,2.910212718,,,,,,,,False,missing_reference_data,PUBG API,10.29,9.75,0,35,100.0,,,,,missing,
+11,dee3ed,account.3da782dc485e4abe96491d540b4fddaa,xbox,True,25,2,8.0,15,22,8,4039.73,161.59,0.88,0.32,2.82,28,13,6,27.27,498.47,14.23,1.0,2.81589206,,,,,,,,False,missing_reference_data,PUBG API,6.29,6.34,0,25,100.0,,,,,missing,
+12,I FLIP THAT GAS,account.cc2471c27b6d4f58a004f64b01a71471,xbox,True,50,4,8.0,20,46,23,7162.4,143.25,0.92,0.46,2.81,46,12,20,43.48,187.68,11.13,1.0,2.8124809846,,,,,,,,False,missing_reference_data,PUBG API,11.1,10.49,0,50,100.0,,,,,missing,
+,ajleger300,account.59990d5186a64d608f51822a7458bfed,xbox,False,8,0,0.0,7,18,5,2348.79,293.6,2.25,0.62,5.81,15,2,3,16.67,223.38,18.2,1.0,5.81098257,,,,,,,,False,insufficient_matches,PUBG API,18.58,18.69,0,8,100.0,,,,,missing,
+,WoahBoul,account.204e01a874154cba8c1082f4869db415,xbox,False,5,0,0.0,1,8,5,1033.53,206.71,1.6,1.0,4.67,9,1,1,12.5,55.35,11.33,1.0,4.66706376,,,,,,,,False,insufficient_matches,PUBG API,3.44,3.45,0,5,100.0,,,,,missing,
+,NO WAY 85,account.c91327237bd04789ae8c8678d6e13df8,xbox,False,10,0,0.0,1,15,2,2069.96,207.0,1.5,0.2,3.77,9,0,5,33.33,220.85,8.28,1.0,3.7699633230000003,,,,,,,,False,insufficient_matches,PUBG API,10.77,11.39,0,10,100.0,,,,,missing,
+,Doctor Venkman,account.9f41a4f15877459e874b4110b3b576f8,xbox,False,8,1,12.5,4,10,4,1353.37,169.17,1.25,0.5,3.44,4,5,1,10.0,208.13,10.85,1.0,3.4417067474999996,,,,,,,,False,insufficient_matches,PUBG API,5.12,5.1,0,8,100.0,,,,,missing,
+,TallishQuasar32,account.7dbfaa8c6499437cbd339009967a8d94,xbox,False,16,0,0.0,7,16,8,2350.11,146.88,1.0,0.5,2.97,12,5,7,43.75,218.02,15.14,1.0,2.968818619375,,,,,,,,False,insufficient_matches,PUBG API,10.66,11.19,0,16,100.0,,,,,missing,
+,iVagiterian,account.8d3fd086dc3f43f9b75bd50f447206b5,xbox,False,5,0,0.0,1,3,1,633.05,126.61,0.6,0.2,2.07,5,1,2,66.67,37.53,8.48,1.0,2.066099194,,,,,,,,False,insufficient_matches,PUBG API,4.16,3.93,0,5,100.0,,,,,missing,
+,BoofannyH,account.b4b609535b5e4844ae4cd30cff77e6ae,xbox,False,7,1,14.29,6,3,1,591.16,84.45,0.43,0.14,1.42,0,4,0,0.0,75.3,16.85,1.0,1.4159414342857144,,,,,,,,False,insufficient_matches,PUBG API,15.04,15.54,0,7,100.0,,,,,missing,
+,cberhow,account.5b772d2f045b4115986440847c1d3aac,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,1.0,0,,,,,,,,False,insufficient_matches,PUBG API,,,,0,,,,,,missing,
+,JustBlaze0249,account.505ea7f4f09f4158b78c1863b786546e,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,1.0,0,,,,,,,,False,insufficient_matches,PUBG API,,,,0,,,,,,missing,
+,KN1FER101,account.a2c33cdfead9427097d8103b1524f57d,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,1.0,0,,,,,,,,False,insufficient_matches,PUBG API,,,,0,,,,,,missing,
+,Mumbles8Tre,account.c6e21087995d46928477e432b7718ce4,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,1.0,0,,,,,,,,False,insufficient_matches,PUBG API,,,,0,,,,,,missing,
+,theBL4CKsheba13,account.cc31ca10903748b19ad2973555d6a4eb,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,1.0,0,,,,,,,,False,insufficient_matches,PUBG API,,,,0,,,,,,missing,
+,theKINGCOBRA427,account.2171547aaab24890b683d4ecdb01f33d,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,1.0,0,,,,,,,,False,insufficient_matches,PUBG API,,,,0,,,,,,missing,
+,WallieNeWman9,account.6b94299af1784bc4b0f192c0ba137a99,xbox,False,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,1.0,0,,,,,,,,False,insufficient_matches,PUBG API,,,,0,,,,,,missing,

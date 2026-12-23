@@ -1,14 +1,12 @@
 {
-  "checked_at": "2026-12-22T22:18:11.886582+00:00",
+  "checked_at": "2026-12-23T08:19:14.134133+00:00",
   "official_member_count": 26,
   "clan_level": 13,
   "discovery_member_count": null,
-  "active_members": 19,
-  "verified_members": 19,
+  "active_members": 26,
+  "verified_members": 26,
   "new_members": 0,
   "departed_members": 0,
   "unresolved_accounts": [],
-  "warnings": [
-    "Official count 26 differs from active roster count 19"
-  ]
+  "warnings": []
 }
