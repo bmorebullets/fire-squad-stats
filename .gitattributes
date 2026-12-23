@@ -1,1 +1,2 @@
 reports/*.csv text eol=lf
+data/discovery_cache.enc binary

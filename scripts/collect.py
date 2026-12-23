@@ -1,6 +1,7 @@
 import os
 import json
 import sqlite3
+from contextlib import closing
 import time
 import urllib.request
 import urllib.parse
@@ -115,7 +116,9 @@ def initialize_database(connection):
     connection.commit()
 
 
-def collect_player(connection, member, clan_id):
+def collect_player(connection, member, clan_id,
+                   discovery_callback=None,
+                   require_membership=False):
     name = member["name"]
     platform = member["platform"]
     account_id = member["account_id"]
@@ -129,6 +132,10 @@ def collect_player(connection, member, clan_id):
     attributes = player["attributes"]
 
     if attributes.get("clanId") != clan_id:
+        if require_membership:
+            raise RuntimeError(
+                "Required clan membership verification failed"
+            )
         print("Skipped: Clan membership could not be verified.")
         return 0
 
@@ -158,6 +165,7 @@ def collect_player(connection, member, clan_id):
     added = 0
     skipped = 0
     failed = 0
+    discovery_failures = 0
 
     for match in matches:
         match_id = match["id"]
@@ -243,6 +251,18 @@ def collect_player(connection, member, clan_id):
                     f"for {match_id}: {error}"
                 )
 
+            if discovery_callback is not None:
+                try:
+                    discovery_callback(
+                        payload,
+                        account_id
+                    )
+                except Exception:
+                    discovery_failures += 1
+                    raise RuntimeError(
+                        "Candidate discovery persistence failed"
+                    ) from None
+
             connection.commit()
             added += 1
 
@@ -261,35 +281,131 @@ def collect_player(connection, member, clan_id):
     print(f"Skipped matches: {skipped}")
     print(f"Failed matches: {failed}")
 
+    if discovery_failures:
+        print(
+            f"Candidate discovery failures: "
+            f"{discovery_failures}"
+        )
+        raise RuntimeError(
+            "Candidate discovery did not complete successfully"
+        )
+
     return failed
 
 
+def create_discovery_callback(roster):
+
+    from cache_encryption import (
+        load_key,
+        ENCRYPTED_CACHE_PATH
+    )
+
+    from cache_persistence import (
+        open_cache,
+        persist_cache
+    )
+
+    from member_discovery import discover_candidates
+
+    from discovery_cache import observe_candidates
+
+    key = load_key()
+
+    known_accounts = {
+        member["account_id"]
+        for member in roster["members"]
+    }
+
+    cache = open_cache(
+        ENCRYPTED_CACHE_PATH,
+        key
+    )
+
+    def callback(payload, account_id):
+
+        candidates = discover_candidates(
+            payload,
+            account_id,
+            known_accounts
+        )
+
+        if not candidates:
+            return
+
+        try:
+
+            observe_candidates(cache, candidates)
+            cache.commit()
+
+            persist_cache(
+                cache,
+                ENCRYPTED_CACHE_PATH,
+                key
+            )
+
+        except Exception:
+
+            cache.rollback()
+            raise
+
+    return cache, callback
+
+
 def main():
+
     with ROSTER_PATH.open(encoding="utf-8") as file:
         roster = json.load(file)
 
-    with sqlite3.connect(DB_PATH) as connection:
-        connection.execute("PRAGMA foreign_keys = ON")
-        initialize_database(connection)
+    discovery_enabled = (
+        os.environ.get("ENABLE_MATCH_DISCOVERY") == "1"
+    )
 
-        failures = 0
+    cache = None
+    callback = None
 
-        for member in roster["members"]:
-            failures += collect_player(
-                connection,
-                member,
-                roster["clan_id"]
+    try:
+
+        if discovery_enabled:
+
+            cache, callback = create_discovery_callback(
+                roster
             )
 
-        total = connection.execute(
-            "SELECT COUNT(*) FROM player_matches"
-        ).fetchone()[0]
+        print(
+            "Match-based member discovery: "
+            + ("enabled" if discovery_enabled else "disabled")
+        )
 
-        print(f"\nTotal stored player matches: {total}")
-        print(f"Database: {DB_PATH}")
+        with closing(sqlite3.connect(DB_PATH)) as connection, connection:
 
-        if failures:
-            raise SystemExit(1)
+            connection.execute("PRAGMA foreign_keys = ON")
+            initialize_database(connection)
+
+            failures = 0
+
+            for member in roster["members"]:
+
+                failures += collect_player(
+                    connection,
+                    member,
+                    roster["clan_id"],
+                    discovery_callback=callback
+                )
+
+            total = connection.execute(
+                "SELECT COUNT(*) FROM player_matches"
+            ).fetchone()[0]
+
+            print(f"\nTotal stored player matches: {total}")
+            print(f"Database: {DB_PATH}")
+
+            if failures:
+                raise SystemExit(1)
+
+    finally:
+
+        if cache is not None:
+            cache.close()
 
 
 if __name__ == "__main__":

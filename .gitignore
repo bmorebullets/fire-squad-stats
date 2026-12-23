@@ -233,3 +233,7 @@ __marimo__/
 
 # Generated weekly PNG graphics
 /graphics/
+
+# Private roster discovery cache
+/data/discovery_cache.db
+/data/discovery_cache.db-*

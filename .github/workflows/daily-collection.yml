@@ -20,6 +20,8 @@ jobs:
     env:
       PUBG_API_KEY: ${{ secrets.PUBG_API_KEY }}
       ENABLE_ROSTER_DISCOVERY: '0'
+      ENABLE_MATCH_DISCOVERY: '0'
+      DISCOVERY_CACHE_KEY: ${{ secrets.DISCOVERY_CACHE_KEY }}
       PYTHONUNBUFFERED: '1'
 
     steps:
@@ -33,11 +35,25 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install discovery dependencies
+        if: env.ENABLE_MATCH_DISCOVERY == '1'
+        run: python -m pip install cryptography==51.0.1
+
+      - name: Configure Git identity for discovery
+        if: env.ENABLE_MATCH_DISCOVERY == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Synchronize FIRE roster
         run: python scripts/sync_roster.py
 
       - name: Collect PUBG match statistics
         run: python scripts/collect.py
+
+      - name: Verify and enroll discovered FIRE members
+        if: env.ENABLE_MATCH_DISCOVERY == '1'
+        run: python scripts/run_discovery.py
 
       - name: Backfill missing bot statistics
         run: python scripts/backfill_bots.py --max-matches 30 --max-seconds 300
@@ -150,6 +166,10 @@ jobs:
           git add data/collection_status.json
           git add data/membership_history.json
           git add reports/
+
+          if [ "$ENABLE_MATCH_DISCOVERY" = "1" ]; then
+            git add data/discovery_cache.enc
+          fi
 
           if git diff --cached --quiet; then
             echo "No changes to commit"
