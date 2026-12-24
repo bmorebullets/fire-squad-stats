@@ -237,3 +237,41 @@ __marimo__/
 # Private roster discovery cache
 /data/discovery_cache.db
 /data/discovery_cache.db-*
+
+# Private FIRE Squad ban history
+/data/ban_history.db
+/data/ban_history.db-*
+/data/ban_history.sqlite
+/data/ban_history.sqlite-*
+/data/ban_history.sqlite3
+/data/ban_history.sqlite3-*
+/data/ban_history.enc
+/data/ban_history.enc.lock
+/data/.fire-ban-*.tmp
+
+# FIRE Squad private archive and recovery protection
+*.[Ee][Nn][Cc]
+*.[Ee][Nn][Cc].[Ll][Oo][Cc][Kk]
+!/data/discovery_cache.enc
+
+ban_history*.db*
+ban_history*.sqlite*
+ban_history*.json
+
+.fire-ban-*.tmp
+.fire-persistence-*.tmp
+.fire-ignore-*.tmp
+
+.env.*
+*.[Kk][Dd][Bb][Xx]
+*.[Kk][Ee][Yy]
+*.[Pp][Ee][Mm]
+[Bb][Aa][Nn]_[Hh][Ii][Ss][Tt][Oo][Rr][Yy]_[Kk][Ee][Yy]*
+
+/archives/
+/metadata/
+/backups/
+/recovery/
+/rotation/
+/secrets/
+/token-repo/

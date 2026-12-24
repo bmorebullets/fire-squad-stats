@@ -1,0 +1,71 @@
+name: FIRE Squad Daily Ban Collection
+
+on:
+  workflow_dispatch:
+    inputs:
+      initialize_archive:
+        description: Authorize first-time archive initialization
+        required: true
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 13 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fire-squad-ban-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout public repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout private archive
+        uses: actions/checkout@v4
+        with:
+          repository: bmorebullets/fire-squad-private
+          ref: main
+          token: ${{ secrets.PRIVATE_ARCHIVE_TOKEN }}
+          path: private-archive
+          fetch-depth: 0
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: python -m pip install cryptography==51.0.1
+
+      - name: Configure private Git identity
+        run: |
+          git -C private-archive config user.name "github-actions[bot]"
+          git -C private-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Collect encrypted ban history
+        env:
+          BAN_HISTORY_KEY: ${{ secrets.BAN_HISTORY_KEY }}
+          PUBGCLANS_USERNAME: ${{ secrets.PUBGCLANS_USERNAME }}
+          PUBGCLANS_PASSWORD: ${{ secrets.PUBGCLANS_PASSWORD }}
+          INITIALIZE_ARCHIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.initialize_archive }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          args=(--private-checkout private-archive)
+
+          if [[ "$INITIALIZE_ARCHIVE" == "true" ]]; then
+            args+=(--authorize-initialize)
+          fi
+
+          python -B scripts/collect_bans.py "${args[@]}"
