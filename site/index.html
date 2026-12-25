@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="FIRE Squad PUBG weekly performance statistics and leaderboards.">
+    <meta name="description" content="FIRE SQUAD PUBG weekly performance statistics and leaderboards.">
     <meta name="theme-color" content="#101216">
-    <title>FIRE Squad | PUBG Statistics</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <title>FIRE SQUAD | PUBG Statistics</title>
+    <link rel="stylesheet" href="styles.css?v=2-85E-7D">
+    <script src="app.js?v=2-85E-7D" defer></script>
 </head>
 
 <body>
@@ -15,10 +15,9 @@
 <header class="site-header">
     <div class="header-inner">
         <div class="brand">
-            <div class="brand-logo">FIRE</div>
             <div>
-                <h1>SQUAD STATISTICS</h1>
-                <p>PUBG / CONSOLE / UNRANKED</p>
+                <h1 class="brand-logo">FIRE SQUAD</h1>
+                <p>STATISTICS | PUBG / CONSOLE / UNRANKED</p>
             </div>
         </div>
         <div id="collection-status" class="collection-status">
@@ -42,17 +41,21 @@
 
     <div id="error-message" role="alert" hidden></div>
 
+    <h2>Overall Clan | Summary</h2>
+    <p class="section-note">Combined recorded individual performance. Player matches are not unique clan matches.</p>
     <section id="summary-cards" class="summary-grid"></section>
 
     <section class="panel">
-        <h2>Weekly FIRE Awards</h2>
+        <h2>Individual | Weekly FIRE Awards</h2>
+        <p class="section-note">FIRE MVP: highest qualifying adjusted KAD. The Extinguisher: lowest qualifying adjusted KAD. Both require complete reference coverage.</p>
         <div id="fire-awards" class="summary-grid"></div>
         <p id="award-note" class="section-note"></p>
     </section>
 
     <section class="panel">
         <div class="panel-header">
-            <h2>Weekly Leaderboard</h2>
+            <h2>Individual | Weekly Leaderboard</h2>
+            <p class="section-note">Most Active: matches played. Victory Leaders: wins. Highest Win Rate: percentage of matches won. Top Eliminators: kills. Top Wingmen: assists. Heavy Hitters: average damage per match. Raw KAD excludes bot penalties; Adjusted KAD applies FIRE SQUAD scoring rules.</p>
             <div class="controls">
                 <select id="ranking-mode" aria-label="Ranking method">
                     <option value="adjusted">Adjusted ranking</option>
@@ -72,7 +75,7 @@
         </div>
 
         <p class="section-note">
-            <span id="minimum-rounds-note">Minimum 20 rounds required for leaderboard ranking.</span>
+            <span id="minimum-rounds-note">Minimum 20 matches required for leaderboard ranking.</span>
             Select a column to sort or a player to view details.
         </p>
 
@@ -82,22 +85,19 @@
                     <tr>
 
                         <th data-sort="rank">Raw rank</th>
-                        <th data-sort="adjusted_rank">Adj. rank</th>
-                        <th data-sort="name">Player</th>
-                        <th data-sort="rounds">Rounds</th>
+                        <th data-sort="adjusted_rank">Adjusted Rank</th>
+                        <th data-sort="name">Player Name</th>
+                        <th data-sort="rounds">Matches</th>
                         <th data-sort="wins">Wins</th>
-                        <th data-sort="win_pct">Win %</th>
+                        <th data-sort="win_pct">Win Rate</th>
                         <th data-sort="kills">Kills</th>
                         <th data-sort="assists">Assists</th>
-                        <th data-sort="adr">ADR</th>
+                        <th data-sort="adr">Average Damage per Match</th>
                         <th data-sort="kad">Raw KAD</th>
-                        <th data-sort="adjusted_kad">Adj. KAD</th>
-                        <th data-sort="official_weekly_bot_pct">API Weekly Bot %</th>
-                        <th data-sort="reference_bot_pct">PUBGClans Bot %</th>
-                        <th data-sort="reference_strikes">Ref. Strikes</th>
-                        <th data-sort="penalty_pct">Penalty</th>
-                        <th data-sort="rank_change">Raw rank +/-</th>
-                        <th data-sort="kad_change">KAD +/-</th>
+                        <th data-sort="adjusted_kad">Adjusted KAD</th>
+                        <th data-sort="official_weekly_bot_pct">Official Weekly Bot Percentage</th>
+                        <th data-sort="rank_change">Raw Rank Change</th>
+                        <th data-sort="kad_change">KAD Change</th>
                     </tr>
                 </thead>
                 <tbody id="leaderboard-body"></tbody>
@@ -105,8 +105,33 @@
         </div>
     </section>
 
+    <section class="panel" id="chemistry-panel">
+        <h2>Team Chemistry</h2>
+        <p id="chemistry-note" class="section-note" role="status"></p>
+        <h3>Clan Team | Results</h3>
+        <p class="section-note">Unique recorded matches, confirmed clan wins and unresolved results.</p>
+        <div id="chemistry-summary" class="summary-grid"></div>
+        <h3>Clan Team | Exact Team Composition</h3>
+        <p class="section-note">Recorded clan teams grouped by the number of clan members playing together.</p>
+        <div class="table-wrapper" id="chemistry-composition"></div>
+        <h3>Team Chemistry | Combination Rankings</h3>
+        <p class="section-note">Who plays together most often and who wins together most consistently? Each ranking shows the top three eligible combinations with a minimum of two shared rounds. Small samples may produce volatile win rates; combinations can overlap across team sizes. KAD is shown for context.</p>
+        <div class="controls">
+            <label for="chemistry-size">Combination</label>
+            <select id="chemistry-size"><option value="2">Pairings</option><option value="3">Trios</option><option value="4">Full FIRE SQUAD Teams</option></select>
+
+        </div>
+        <p id="chemistry-ranking-note" class="section-note"></p>
+        <div class="table-wrapper" id="chemistry-rankings"></div>
+        <h3>Team Chemistry | With or Without Teammate</h3>
+        <label for="chemistry-player">Player</label>
+        <select id="chemistry-player"></select>
+        <p class="section-note">Observed differences, not causal effects. Sample sizes are shown for both groups.</p>
+        <div class="table-wrapper" id="chemistry-comparisons"></div>
+    </section>
+
     <section class="panel">
-        <h2>Player Performance</h2>
+        <h2>Individual | Player Performance</h2>
         <div class="controls">
             <label for="player-select">Select player</label>
             <select id="player-select"></select>
@@ -165,7 +190,7 @@
         <div id="data-warnings"></div>
         <p class="section-note">
             KAD = (kills + assists + damage / 100) / rounds.
-            ADR = average damage per round.
+            Average Damage per Match = total damage divided by matches played.
             Clan round and win totals represent individual
             player appearances, not unique matches.
         </p>
@@ -174,7 +199,7 @@
 </main>
 
 <footer>
-    <p>FIRE Squad Statistics | Powered by the official PUBG API</p>
+    <p>FIRE SQUAD Statistics | Powered by the official PUBG API</p>
     <p>Independent clan statistics website. Not affiliated with KRAFTON.</p>
     <a href="https://github.com/bmorebullets/fire-squad-stats">
         GitHub Repository

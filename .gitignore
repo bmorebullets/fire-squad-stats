@@ -275,3 +275,8 @@ ban_history*.json
 /rotation/
 /secrets/
 /token-repo/
+
+# Private repository checkout protection
+/private-ranking-archive/
+/private-archive/
+/private-test/

@@ -1,0 +1,113 @@
+name: FIRE Squad Weekly Discord
+on:
+  workflow_dispatch:
+    inputs:
+      test_mode:
+        description: Send a labeled test message
+        type: boolean
+        default: true
+  schedule:
+    - cron: '0 13 * * 1'
+    - cron: '0 14 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: fire-squad-data-collection
+  cancel-in-progress: false
+jobs:
+  discord:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Determine delivery period
+        id: period
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          TEST: ${{ inputs.test_mode }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          from datetime import datetime,timedelta
+          from zoneinfo import ZoneInfo
+          now=datetime.now(ZoneInfo('America/New_York'))
+          week=now.date()-timedelta(days=now.weekday()+7)
+          manual=os.environ['EVENT']=='workflow_dispatch'
+          test=manual and os.environ['TEST']=='true'
+          proceed=manual or (now.weekday()==0 and os.environ['SCHEDULE']==('0 13 * * 1' if now.dst()==timedelta(hours=1) else '0 14 * * 1'))
+          marker=Path('data/discord_delivery')/f'{week}.json'
+          if proceed and not test and marker.exists():
+              record=json.loads(marker.read_text())
+              if record.get('report_week')!=str(week): raise SystemExit('Marker mismatch')
+              if record.get('status')=='accepted': proceed=False
+              else: raise SystemExit('Uncertain delivery; manual reconciliation required')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print(f'week={week}\nproceed={str(proceed).lower()}\ntest={str(test).lower()}',file=f)
+          PY
+      - name: Generate Discord graphics
+        if: steps.period.outputs.proceed == 'true'
+        env:
+          WEEK: ${{ steps.period.outputs.week }}
+        run: |
+          python -m pip install Pillow==13.0.0
+          python -B scripts/generate_graphics.py --week-start "$WEEK"
+      - name: Validate public report privacy
+        if: steps.period.outputs.proceed == 'true'
+        run: python -B scripts/validate_publication.py
+      - name: Validate report
+        if: steps.period.outputs.proceed == 'true'
+        run: python scripts/discord_report.py --week-start '${{ steps.period.outputs.week }}' --attach-graphics --dry-run > /dev/null
+      - name: Validate production readiness
+        if: steps.period.outputs.proceed == 'true' && steps.period.outputs.test == 'false'
+        run: python scripts/validate_email_readiness.py --week-start '${{ steps.period.outputs.week }}'
+      - name: Reserve production delivery
+        if: steps.period.outputs.proceed == 'true' && steps.period.outputs.test == 'false'
+        env:
+          WEEK: ${{ steps.period.outputs.week }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          week=os.environ['WEEK']; p=Path('data/discord_delivery')/f'{week}.json'; p.parent.mkdir(exist_ok=True)
+          with p.open('x') as f: json.dump({'report_week':week,'status':'sending'},f)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "data/discord_delivery/$WEEK.json"
+          git commit -m 'Reserve FIRE Squad Discord delivery'
+          git push origin main
+      - name: Send Discord report
+        if: steps.period.outputs.proceed == 'true'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WEEK: ${{ steps.period.outputs.week }}
+          TEST: ${{ steps.period.outputs.test }}
+        run: |
+          if [ "$TEST" = true ]; then
+            python scripts/discord_report.py --week-start "$WEEK" --attach-graphics --test
+          else
+            python scripts/discord_report.py --week-start "$WEEK" --attach-graphics
+          fi
+      - name: Record acceptance
+        if: steps.period.outputs.proceed == 'true' && steps.period.outputs.test == 'false'
+        env:
+          WEEK: ${{ steps.period.outputs.week }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          week=os.environ['WEEK']; p=Path('data/discord_delivery')/f'{week}.json'
+          assert json.loads(p.read_text())=={'report_week':week,'status':'sending'}
+          p.write_text(json.dumps({'report_week':week,'status':'accepted'})+'\n')
+          PY
+          git add "data/discord_delivery/$WEEK.json"
+          git commit -m 'Record FIRE Squad Discord acceptance'
+          git push origin main

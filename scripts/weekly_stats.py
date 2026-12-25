@@ -244,6 +244,24 @@ report = {
     "players": players
 }
 
+# Team chemistry uses the same completed reporting week.
+from team_chemistry import calculate as calculate_team_chemistry
+from validate_publication import check_json as check_public_json
+from datetime import date as chemistry_date
+
+try:
+    chemistry = calculate_team_chemistry(DB_PATH, chemistry_date.fromisoformat(str(period_start)))
+except ValueError:
+    chemistry = {"status": "unavailable", "reason": "team_data_validation_failed"}
+else:
+    if (chemistry["player_rounds"] != report["summary"]["player_rounds"]
+            or chemistry["active_members"] != report["active_players"]):
+        chemistry = {"status": "unavailable", "reason": "weekly_scope_mismatch"}
+    else:
+        chemistry["status"] = "available"
+check_public_json(chemistry)
+report["team_chemistry"] = chemistry
+
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 json_path = REPORT_DIR / f"weekly_{period_start}.json"

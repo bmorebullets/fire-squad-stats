@@ -80,7 +80,7 @@ function showError(error) {
 
 function renderSummary() {
     const r = state.report;
-    $("minimum-rounds-note").textContent = `Minimum ${r.minimum_matches} rounds required for leaderboard ranking.`;
+    $("minimum-rounds-note").textContent = `Minimum ${r.minimum_matches} matches required for leaderboard ranking.`;
     const s = r.summary;
     const leader = r.players.find(p => p.rank === 1);
 
@@ -92,7 +92,7 @@ function renderSummary() {
         `${r.period_start} through ${r.period_end} | Eastern Time`;
 
     $("summary-cards").innerHTML = [
-        card("Player rounds", number(s.player_rounds)),
+        card("Player Matches", number(s.player_rounds)),
         card(
             "Active members",
             `${r.active_players} / ${r.roster_members}`,
@@ -109,16 +109,16 @@ function renderSummary() {
             `${r.minimum_matches}-round minimum`
         ),
         card(
-            "Raw KAD leader",
+            "Individual Raw KAD Leader",
             leader ? leader.name : "None",
             leader ? `${number(leader.kad, 2)} KAD` : ""
         ),
         card("Total kills", number(s.kills)),
         card("Total assists", number(s.assists)),
-        card("Clan ADR", number(s.adr, 2)),
-        card("Clan KAD", number(s.kad, 2)),
-        card("Player wins", number(s.player_wins)),
-        card("Win rate", `${number(s.win_pct, 2)}%`)
+        card("Clan Average Damage per Match", number(s.adr, 2)),
+        card("Clan Raw KAD", number(s.kad, 2)),
+        card("Player Wins", number(s.player_wins)),
+        card("Win Rate", `${number(s.win_pct, 2)}%`)
     ].join("");
 }
 
@@ -161,7 +161,7 @@ function renderAwards() {
             "The Extinguisher",
             last?.name ?? "Unavailable",
             last
-                ? `${number(last.adjusted_kad, 3)} adjusted KAD | ${percent(last.penalty_pct, 1)} penalty`
+                ? `${number(last.adjusted_kad, 3)} adjusted KAD`
                 : "Complete reference coverage required"
         )
     ].join("");
@@ -307,11 +307,6 @@ function renderLeaderboard() {
                 <td class="kad">${number(p.kad, 2)}</td>
                 <td class="kad">${number(p.adjusted_kad, 3)}</td>
                 <td>${percent(p.official_weekly_bot_pct)}</td>
-                <td>${percent(p.reference_bot_pct)}</td>
-                <td>${number(p.reference_strikes)}</td>
-                <td class="${p.penalty_pct > 0 ? "negative" : ""}">
-                    ${percent(p.penalty_pct, 1)}
-                </td>
                 <td class="${changeClass(p.rank_change)}">
                     ${movement}
                 </td>
@@ -324,7 +319,7 @@ function renderLeaderboard() {
 
     if (!players.length) {
         $("leaderboard-body").innerHTML =
-            '<tr><td colspan="17">No matching players.</td></tr>';
+            '<tr><td colspan="14">No matching players.</td></tr>';
     }
 
     document.querySelectorAll("[data-player]")
@@ -385,21 +380,18 @@ function renderPlayer() {
         card("Raw rank", p.rank ?? "Unqualified"),
         card("Adjusted rank", p.adjusted_rank ?? "Unavailable"),
         card("Adjusted KAD", number(p.adjusted_kad, 3)),
-        card("API weekly bot percentage", percent(p.official_weekly_bot_pct)),
-        card("PUBGClans bot percentage", percent(p.reference_bot_pct)),
-        card("Reference strikes", number(p.reference_strikes)),
-        card("Bot penalty", percent(p.penalty_pct, 1)),
-        card("Rounds", number(p.rounds)),
+        card("Official Weekly Bot Percentage", percent(p.official_weekly_bot_pct)),
+        card("Matches", number(p.rounds)),
         card("KAD", number(p.kad, 2)),
-        card("ADR", number(p.adr, 2)),
+        card("Average Damage per Match", number(p.adr, 2)),
         card("Kills", number(p.kills)),
         card("Assists", number(p.assists)),
         card("Damage", number(p.damage, 2)),
         card("Wins", number(p.wins)),
-        card("Win rate", `${number(p.win_pct, 2)}%`),
-        card("Top 10", number(p.top10)),
-        card("Kills per round", number(p.kpr, 2)),
-        card("Assists per round", number(p.apr, 2)),
+        card("Win Rate", `${number(p.win_pct, 2)}%`),
+        card("Top 10 Finishes", number(p.top10)),
+        card("Kills per Match", number(p.kpr, 2)),
+        card("Assists per Match", number(p.apr, 2)),
         card("Knocks", number(p.knocks)),
         card("Revives", number(p.revives)),
         card("Headshots", number(p.headshots)),
@@ -418,6 +410,7 @@ function renderPlayer() {
     ].join("");
 
     renderHistory();
+    renderChemistry();
 }
 
 function renderHistory() {
@@ -485,7 +478,7 @@ function renderComparison() {
                 : `${signed(s.player_rounds.pct_change)}%`
         ),
         card("KAD change", signed(s.kad.change)),
-        card("ADR change", signed(s.adr.change)),
+        card("Average Damage per Match Change", signed(s.adr.change)),
         card("Kills change", signed(s.kills.change, 0)),
         card("Assists change", signed(s.assists.change, 0)),
         card(
@@ -590,6 +583,7 @@ async function selectWeek(date) {
     renderPlayerSelector();
     renderPlayer();
     renderComparison();
+    renderChemistry();
     renderWarnings();
     configureDownloads(entry);
 }
@@ -681,6 +675,13 @@ async function initialize() {
             });
         });
 
+    $('chemistry-size').addEventListener('change', renderChemistry);
+    $('chemistry-player').addEventListener('change', event => {
+        state.selectedPlayer = event.target.value;
+        $('player-select').value = state.selectedPlayer;
+        renderPlayer();
+    });
+
     await selectWeek(state.manifest.weeks[0].start);
 
     const results = await Promise.allSettled(
@@ -702,6 +703,44 @@ async function initialize() {
             "Some historical reports could not be loaded.";
         $("player-history").appendChild(warning);
     }
+}
+
+
+function chemistryTable(headers, rows) {
+    if (!rows.length) return '<p>No records available.</p>';
+    return '<table class="chemistry-table"><thead><tr>' + headers.map(h => `<th scope="col">${escapeHTML(h)}</th>`).join('') + '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(v => `<td>${escapeHTML(v)}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+}
+function chemistryMetrics(r) {
+    return [number(r.rounds), number(r.player_rounds), number(r.wins), number(r.unresolved), percent(r.win_rate), number(r.kills), number(r.assists), number(r.damage, 1), number(r.kad, 3), percent(r.official_bot_exposure_pct)];
+}
+const chemistryHeaders = ['Shared Rounds','Player Matches','Wins','Unresolved Matches','Win Rate','Kills','Assists','Damage','KAD','Official Bot Percentage'];
+function renderChemistry() {
+    const c = state.report?.team_chemistry;
+    const available = c && Array.isArray(c.composition) && c.rankings && Array.isArray(c.comparisons) && Array.isArray(c.comparison_coverage);
+    $('chemistry-note').textContent = available ? `Status: ${c.status ?? 'Unknown'} | Membership basis: ${c.membership_basis ?? 'Unknown'} | Placement discrepancies: ${number(c.placement_discrepancies)} | Win-status conflicts: ${number(c.win_status_conflicts)} | Combination rankings may overlap across team sizes.` : 'Team chemistry unavailable for this reporting week.';
+    for (const id of ['chemistry-size','chemistry-player']) $(id).disabled = !available;
+    if (!available) {
+        for (const id of ['chemistry-summary','chemistry-composition','chemistry-rankings','chemistry-comparisons','chemistry-player','chemistry-ranking-note']) $(id).textContent = '';
+        return;
+    }
+    $('chemistry-summary').innerHTML = [card('Unique matches',number(c.unique_matches)),card('Confirmed unique clan wins',number(c.confirmed_unique_clan_wins)),card('Verified clan teams',number(c.verified_clan_teams)),card('Unresolved matches',number(c.unresolved_matches))].join('');
+    $('chemistry-composition').innerHTML = chemistryTable(['Clan members',...chemistryHeaders],c.composition.map(r=>[r.clan_members,...chemistryMetrics(r)]));
+    const group=c.rankings[$('chemistry-size').value];
+    const combinations=group?.combinations ?? [];
+    const eligible=combinations.filter(r=>r.eligible && r.rounds>=2);
+    const mostActive=eligible.filter(r=>Number.isInteger(r.activity_rank)).sort((a,b)=>a.activity_rank-b.activity_rank).slice(0,3);
+    const highestWinRate=eligible.filter(r=>Number.isInteger(r.win_rate_rank)).sort((a,b)=>a.win_rate_rank-b.win_rate_rank).slice(0,3);
+    const headers=['Rank','Members','Shared Rounds','Wins','Win Rate','KAD'];
+    const rankedTable=(rows,key)=>chemistryTable(headers,rows.map(r=>[r[key],r.members.map(m=>m.name).join(' + '),number(r.rounds),number(r.wins),r.win_rate==null?'Unavailable':percent(r.win_rate),number(r.kad,3)]));
+    $('chemistry-ranking-note').textContent=group?`Minimum ${group.minimum_rounds} shared rounds | ${group.eligible_count} eligible combinations | Top 3 per ranking`:'No combination data.';
+    $('chemistry-rankings').innerHTML='<h4>Most Active Teams</h4><p class="section-note">Most shared rounds; win rate breaks ties.</p>'+rankedTable(mostActive,'activity_rank')+'<h4>Highest Win Rate</h4><p class="section-note">Highest win rate; shared rounds break ties. Teams with unavailable win rates are not ranked here.</p>'+rankedTable(highestWinRate,'win_rate_rank');
+    const selector=$('chemistry-player');
+    const players=[...c.comparison_coverage].sort((a,b)=>a.name.localeCompare(b.name));
+    const selected=state.selectedPlayer;
+    selector.innerHTML=players.map(p=>`<option value="${escapeHTML(p.account_id)}">${escapeHTML(p.name)}</option>`).join('');
+    selector.value=players.some(p=>p.account_id===selected)?selected:(players[0]?.account_id??'');
+    const comparisons=c.comparisons.filter(r=>r.account_id===selector.value).sort((a,b)=>b.with.rounds-a.with.rounds);
+    $('chemistry-comparisons').innerHTML=chemistryTable(['Teammate','Matches With','Matches Without','KAD With','KAD Without','KAD Difference','Win Rate With','Win Rate Without','Win Rate Difference (Percentage Points)'],comparisons.map(r=>[r.partner_name,number(r.with.rounds),number(r.without.rounds),number(r.with.kad,3),number(r.without.kad,3),signed(r.kad_delta,3),percent(r.with.win_rate),percent(r.without.win_rate),signed(r.win_rate_delta_pp)]));
 }
 
 initialize().catch(showError);

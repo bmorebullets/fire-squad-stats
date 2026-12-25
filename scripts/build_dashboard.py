@@ -1,4 +1,5 @@
 import json
+from validate_publication import validate_directory
 import re
 import shutil
 import csv
@@ -175,6 +176,8 @@ manifest = {
     "collection": collection,
     "weeks": weeks
 }
+
+validate_directory(REPORTS)
 
 if DIST.is_symlink():
     raise SystemExit(

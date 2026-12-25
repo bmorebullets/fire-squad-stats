@@ -1,4 +1,4 @@
-﻿name: Deploy FIRE Squad Dashboard
+name: Deploy FIRE Squad Dashboard
 
 on:
   workflow_dispatch:
@@ -30,17 +30,17 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
 
       - name: Configure Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -50,12 +50,26 @@ jobs:
       - name: Build dashboard
         run: python scripts/build_dashboard.py
 
+      - name: Validate deployment privacy
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from validate_publication import validate_directory
+          count = validate_directory(Path("dist"))
+          if count <= 0:
+              raise SystemExit("No deployment files validated.")
+          print("PASS: Deployment statistical files validated:", count)
+          PY
+
       - name: Upload dashboard
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
 

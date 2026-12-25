@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
@@ -26,12 +27,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: main
 
       - name: Configure Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -144,16 +145,32 @@ jobs:
           conn.close()
           PY
 
+      - name: Checkout private ranking archive
+        uses: actions/checkout@v5
+        with:
+          repository: bmorebullets/fire-squad-private
+          ref: main
+          token: ${{ secrets.PRIVATE_ARCHIVE_TOKEN }}
+          path: private-ranking-archive
+          persist-credentials: false
+
       - name: Generate completed weekly reports
+        env:
+          FIRE_BOT_PRIVATE_CHECKOUT: private-ranking-archive
+          BAN_HISTORY_KEY: ${{ secrets.BAN_HISTORY_KEY }}
         run: |
           python scripts/weekly_stats.py
           python scripts/compare_weeks.py
 
+      - name: Remove private ranking checkout
+        if: always()
+        run: rm -rf -- private-ranking-archive
+
       - name: Validate dashboard build
         run: python scripts/build_dashboard.py
 
-      - name: Audit weekly reference archive
-        run: python scripts/audit_reference_archive.py
+      - name: Validate public report privacy
+        run: python scripts/validate_publication.py
 
       - name: Record successful collection status
         run: python scripts/record_collection_status.py
@@ -173,6 +190,47 @@ jobs:
           if [ "$ENABLE_MATCH_DISCOVERY" = "1" ]; then
             git add data/discovery_cache.enc
           fi
+
+          python scripts/validate_publication.py
+
+          python - <<'PY'
+          import subprocess
+          import re
+
+          allowed = {
+              "data/fire_squad.db",
+              "data/roster.json",
+              "data/roster_status.json",
+              "data/collection_status.json",
+              "data/membership_history.json",
+              "data/discovery_cache.enc"
+          }
+
+          def approved(path):
+              return path in allowed or re.fullmatch(
+                  r"reports/(weekly|comparison)_[0-9]{4}-[0-9]{2}-[0-9]{2}\.(json|csv)",
+                  path
+              ) is not None
+
+          def validate_paths(paths):
+              for path in paths:
+                  if not approved(path):
+                      raise SystemExit(
+                          "Unexpected staged publication path: " + path
+                      )
+
+          def main():
+              staged = subprocess.check_output(
+                  ["git", "diff", "--cached", "--no-renames",
+                   "--name-only", "-z"]
+              ).decode("utf-8").split("\0")
+
+              validate_paths(filter(None, staged))
+              print("PASS: Staged publication paths validated")
+
+          if __name__ == "__main__":
+              main()
+          PY
 
           if git diff --cached --quiet; then
             echo "No changes to commit"

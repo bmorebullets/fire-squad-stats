@@ -64,7 +64,7 @@ class PUBGClansClient:
 
     def _get(self, endpoint, parameters):
 
-        if endpoint not in {"getbanhistory", "getplayerid"}:
+        if endpoint not in {"getbanhistory", "getplayerid", "getbotstats"}:
             raise PUBGClansAPIError(
                 "Unsupported API endpoint."
             )
@@ -328,3 +328,54 @@ class PUBGClansClient:
             "missing_accounts": missing,
             "players": records
         }
+
+    @classmethod
+    def _validate_bot_record(cls, player):
+        from datetime import datetime, timezone
+        cls._validate_identity(player)
+        strikes = player.get("bot_strikes")
+        percent = player.get("bot_percent")
+        if type(strikes) is not int or strikes < 0:
+            raise PUBGClansAPIError("Invalid bot strike count.")
+        if type(percent) not in (int, float) or not 0 <= percent <= 100:
+            raise PUBGClansAPIError("Invalid bot percentage.")
+        if "last_bot_scan" not in player:
+            raise PUBGClansAPIError("Missing bot scan timestamp.")
+        scan = player["last_bot_scan"]
+        if scan is not None:
+            try:
+                if not isinstance(scan, str):
+                    raise ValueError()
+                timestamp = datetime.fromisoformat(scan.replace("Z", "+00:00"))
+                if timestamp.tzinfo is None or timestamp > datetime.now(timezone.utc):
+                    raise ValueError()
+                scan = timestamp.astimezone(timezone.utc).isoformat()
+            except (ValueError, OverflowError):
+                raise PUBGClansAPIError("Invalid bot scan timestamp.") from None
+        return {"player_id": player["player_id"], "player_name": player["player_name"],
+                "platform": player["platform"], "bot_strikes": strikes,
+                "bot_percent": percent, "last_bot_scan": scan}
+
+    def get_bot_stats(self, account_ids):
+        if not isinstance(account_ids, (list, tuple)) or not 1 <= len(account_ids) <= 100:
+            raise PUBGClansAPIError("Unsupported bot batch size.")
+        for account_id in account_ids:
+            self._validate_account_id(account_id)
+        requested = set(account_ids)
+        if len(requested) != len(account_ids):
+            raise PUBGClansAPIError("Duplicate requested account IDs.")
+        payload = self._get("getbotstats", {"players": ",".join(account_ids)})
+        players = payload.get("players")
+        if not isinstance(players, list):
+            raise PUBGClansAPIError("Expected players array missing.")
+        records = {}
+        for player in players:
+            record = self._validate_bot_record(player)
+            account = record["player_id"]
+            if account not in requested or account in records:
+                raise PUBGClansAPIError("Unexpected or duplicate account returned.")
+            records[account] = record
+        missing = sorted(requested.difference(records))
+        return {"requested_count": len(requested), "returned_count": len(records),
+                "missing_count": len(missing), "coverage_pct": round(100 * len(records) / len(requested), 2),
+                "complete": not missing, "missing_accounts": missing, "players": records}

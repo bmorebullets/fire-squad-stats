@@ -85,7 +85,7 @@ period = (
     f"{week_end:%B} {week_end.day}, {week_end.year}"
 )
 
-subject = f"FIRE Squad Weekly Stats and Awards | {period}"
+subject = f"FIRE SQUAD Weekly Stats and Awards | {period}"
 
 summary = report["summary"]
 
@@ -97,8 +97,7 @@ def describe_award(award):
 
     return (
         f"{award['name']} | "
-        f"Adjusted KAD: {award['adjusted_kad']:.3f} | "
-        f"Penalty: {award['penalty_pct']:.1f}%"
+        f"Adjusted KAD: {award['adjusted_kad']:.3f}"
     )
 
 mvp = describe_award(
@@ -130,20 +129,20 @@ Reporting period: {period}
 Game type: Unranked
 Minimum matches: {report['minimum_matches']}
 
-CLAN SUMMARY
+OVERALL CLAN | SUMMARY
 
 Roster members: {report['roster_members']}
 Active players: {report['active_players']}
 Qualified players: {report['eligible_players']}
-Player rounds: {summary['player_rounds']}
-Player wins: {summary['player_wins']}
+Player Matches: {summary['player_rounds']}
+Player Wins: {summary['player_wins']}
 Total kills: {summary['kills']}
 Total assists: {summary['assists']}
-Clan ADR: {summary['adr']:.2f}
-Clan KAD: {summary['kad']:.2f}
-Win rate: {summary['win_pct']:.2f}%
+Clan Average Damage per Match: {summary['adr']:.2f}
+Clan Raw KAD: {summary['kad']:.2f}
+Win Rate: {summary['win_pct']:.2f}%
 
-WEEKLY FIRE AWARDS
+INDIVIDUAL | WEEKLY FIRE AWARDS
 
 FIRE MVP: {mvp}
 The Extinguisher: {extinguisher}
@@ -172,12 +171,12 @@ DATA NOTES
 
 Statistics are based on individual player appearances.
 Raw leaderboards do not include bot penalties.
-Adjusted rankings use FIRE Squad scoring rules.
+Adjusted rankings use FIRE SQUAD scoring rules.
 Reference strikes are not official PUBG bans.
 
 {reference_notes}
 
-Generated automatically by FIRE Squad Stats.
+Generated automatically by FIRE SQUAD Stats.
 """
 
 print()

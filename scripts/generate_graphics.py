@@ -111,8 +111,8 @@ for filename, title, metric in categories:
     )
 
     draw.text(
-        (64, 150), "WEEKLY TOP 5",
-        font=font(35, True), fill=WHITE
+        (64, 150), "INDIVIDUAL | WEEKLY TOP 5",
+        font=fitted_font(draw, "INDIVIDUAL | WEEKLY TOP 5", 35, 950), fill=WHITE
     )
 
     draw.text(
@@ -208,7 +208,15 @@ for filename, title, metric in categories:
 
     draw.text(
         (540, 1300),
-        "Raw statistics | No bot penalties applied",
+        {
+            "rounds": "Matches played",
+            "wins": "Matches won",
+            "win_pct": "Percentage of matches won",
+            "kills": "Total kills",
+            "assists": "Total assists",
+            "adr": "Average damage per match",
+            "kad": "Kills, assists and damage per match"
+        }[metric] + " | No bot penalties applied",
         font=font(21),
         fill=MUTED, anchor="ma"
     )
@@ -257,8 +265,16 @@ def new_graphic(title, subtitle, accent):
     )
 
     draw.text(
-        (64, 150), subtitle,
-        font=font(35, True), fill=WHITE
+        (64, 150), {
+            "ADJUSTED KAD LEADERS": "INDIVIDUAL | TOP 5 AFTER BOT ADJUSTMENTS",
+            "FIRE MVP": "INDIVIDUAL | HIGHEST QUALIFYING ADJUSTED KAD",
+            "THE EXTINGUISHER": "INDIVIDUAL | LOWEST QUALIFYING ADJUSTED KAD",
+        }.get(title, subtitle),
+        font=fitted_font(draw, {
+            "ADJUSTED KAD LEADERS": "INDIVIDUAL | TOP 5 AFTER BOT ADJUSTMENTS",
+            "FIRE MVP": "INDIVIDUAL | HIGHEST QUALIFYING ADJUSTED KAD",
+            "THE EXTINGUISHER": "INDIVIDUAL | LOWEST QUALIFYING ADJUSTED KAD",
+        }.get(title, subtitle), 35, 950), fill=WHITE
     )
 
     draw.text(
@@ -404,7 +420,6 @@ if complete_reference:
 
         detail = (
             f"Raw KAD {player['kad']:.2f}"
-            f" | Penalty {player['penalty_pct']:.1f}%"
         )
 
         draw.text(
@@ -504,16 +519,16 @@ def award_graphic(title, award, filename, accent):
             ("MATCHES", str(player["rounds"])),
             ("RAW KAD", f"{player['kad']:.2f}"),
             (
-                "REFERENCE BOTS",
-                f"{award['reference_bot_pct']:.1f}%"
+                'Raw KAD',
+                f"{award['raw_kad']:.3f}"
             ),
             (
-                "REFERENCE STRIKES",
-                str(award["reference_strikes"])
+                'Adjusted Rank',
+                str(award["adjusted_rank"])
             ),
             (
-                "SCORE PENALTY",
-                f"{award['penalty_pct']:.1f}%"
+                'Adjusted KAD',
+                f"{award['adjusted_kad']:.3f}"
             )
         ]
 

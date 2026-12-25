@@ -484,3 +484,44 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* Team chemistry */
+#chemistry-panel .chemistry-table { min-width: 760px; }
+#chemistry-panel th { cursor: default; }
+#chemistry-panel th:first-child, #chemistry-panel td:first-child,
+#chemistry-rankings th:nth-child(2), #chemistry-rankings td:nth-child(2) { text-align: left; }
+#chemistry-panel h3 { margin-top: 24px; }
+
+/* 85E-7B: unified branding and room for full statistic labels. */
+.brand h1.brand-logo {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 900;
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: -2px;
+    line-height: 1.05;
+    white-space: nowrap;
+}
+.summary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 14px;
+}
+.stat-value {
+    font-size: clamp(20px, 2vw, 27px);
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+.stat-label { line-height: 1.45; }
+.stat-card { min-width: 0; }
+.panel-header > .section-note { flex-basis: 100%; order: 2; }
+#leaderboard th, #chemistry-panel th {
+    white-space: normal;
+    min-width: 84px;
+    line-height: 1.4;
+}
+#leaderboard th:nth-child(3), #leaderboard td:nth-child(3) { min-width: 165px; }
+#chemistry-rankings td:nth-child(2) { white-space: nowrap; }
+@media (max-width: 500px) {
+    .brand h1.brand-logo { font-size: 30px; }
+    .summary-grid { grid-template-columns: 1fr; }
+}

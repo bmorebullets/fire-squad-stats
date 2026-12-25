@@ -1,8 +1,9 @@
-
-import json
-import math
-from datetime import date, datetime
-from import_bot_reference import validate_period
+import os
+from datetime import date, datetime, timedelta, time, timezone
+from zoneinfo import ZoneInfo
+from bot_history import timestamp, scan_status
+from bot_archive_transport import read_state
+from ban_history_encryption import load_key
 from pathlib import Path
 
 from adjusted_rankings import (
@@ -12,96 +13,33 @@ from adjusted_rankings import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE_DIR = ROOT / "data" / "bot_reference"
 
 
 def load_reference(period_start, period_end):
-
-    path = REFERENCE_DIR / f"{period_start}.json"
-
-    if not path.exists():
+    start = date.fromisoformat(period_start)
+    end = date.fromisoformat(period_end)
+    if start.weekday() != 0 or end != start + timedelta(days=6):
+        raise ValueError("Invalid reporting period")
+    cutoff = datetime.combine(end + timedelta(days=1), time.min, ZoneInfo("America/New_York")).astimezone(timezone.utc)
+    checkout = os.environ.get("FIRE_BOT_PRIVATE_CHECKOUT")
+    if not checkout:
         return None
+    _, history = read_state(Path(checkout), load_key())
+    return select_reference(history, cutoff)
 
-    try:
-        snapshot = json.loads(
-            path.read_text(encoding="utf-8")
-        )
 
-        if (
-            snapshot["period_start"] != period_start
-            or snapshot["period_end"] != period_end
-        ):
-            raise ValueError("Reference period mismatch")
-
-        if snapshot["source"] != "PUBGClans.net":
-            raise ValueError("Unexpected reference source")
-
-        if snapshot["game_mode"] != "squad":
-            raise ValueError("Unexpected reference game mode")
-
-        if snapshot["mode"] != "unranked":
-            raise ValueError("Unexpected reference mode")
-
-        if snapshot["status"] != "provisional":
-            raise ValueError("Unexpected reference status")
-
-        observed = datetime.fromisoformat(
-            snapshot["observed_at"]
-        )
-
-        validate_period(
-            date.fromisoformat(period_start),
-            observed
-        )
-
-        if not isinstance(snapshot["players"], dict):
-            raise ValueError("Invalid reference player data")
-
-        valid_players = {}
-
-        for account_id, ref in snapshot["players"].items():
-
-            try:
-                pct = ref["bot_pct"]
-                strikes = ref["strikes"]
-
-                if (
-                    isinstance(pct, bool)
-                    or not isinstance(pct, (int, float))
-                    or not math.isfinite(pct)
-                    or not 0 <= pct <= 100
-                ):
-                    raise ValueError("Invalid bot percentage")
-
-                if (
-                    isinstance(strikes, bool)
-                    or not isinstance(strikes, int)
-                    or strikes < 0
-                ):
-                    raise ValueError("Invalid strike count")
-
-                valid_players[account_id] = ref
-
-            except (ValueError, TypeError, KeyError) as error:
-                print(
-                    f"WARNING: Invalid reference for "
-                    f"{account_id}: {error}"
-                )
-
-        snapshot["players"] = valid_players
-
-        return snapshot
-
-    except (
-        OSError, ValueError, TypeError,
-        KeyError, AttributeError
-    ) as error:
-
-        print(
-            f"WARNING: Reference snapshot rejected: {error}"
-        )
-
+def select_reference(history, cutoff):
+    if cutoff.tzinfo is None or cutoff > datetime.now(timezone.utc):
+        raise ValueError("Invalid reporting cutoff")
+    entries = [e for e in history["days"].values() if timestamp(e["observed_at"]) < cutoff]
+    if not entries:
         return None
+    entry = max(entries, key=lambda e: timestamp(e["observed_at"]))
+    players = {}
+    for account, record in entry["players"].items():
+        if scan_status(record, cutoff.isoformat()) == "fresh":
+            players[account] = {"bot_pct": record["bot_percent"], "strikes": record["bot_strikes"], "platform": record["platform"]}
+    return {"players": players, "source": "PUBGClans.net", "observed_at": entry["observed_at"], "game_mode": "squad", "status": "provisional"}
 
 
 def add_bot_statistics(
@@ -179,6 +117,9 @@ def add_bot_statistics(
 
         ref = reference.get(account_id, {})
 
+        if ref.get("platform") != player.get("platform"):
+            ref = {}
+
         score = calculate_adjusted_kad(
             player["_raw_kad"],
             rounds,
@@ -213,7 +154,6 @@ def add_bot_statistics(
             "reference_game_mode": (
                 snapshot["game_mode"] if snapshot else None
             ),
-            "reference_ban_type": ref.get("ban_type"),
             "reference_status": (
                 snapshot["status"] if ref else "missing"
             )
@@ -239,11 +179,12 @@ def add_bot_statistics(
             "raw_kad": player["raw_kad"],
             "adjusted_kad": player["adjusted_kad"],
             "adjusted_rank": player["adjusted_rank"],
-            "reference_bot_pct": player["reference_bot_pct"],
-            "reference_strikes": player["reference_strikes"],
-            "penalty_pct": player["penalty_pct"],
             "status": "provisional"
         }
+
+    for player in players:
+        for field in ("reference_bot_pct", "reference_strikes", "reference_ban_type", "bot_multiplier", "strike_multiplier", "combined_multiplier", "penalty_pct"):
+            player.pop(field, None)
 
     return {
         "scoring_version": SCORING_VERSION,
@@ -275,7 +216,7 @@ def add_bot_statistics(
         "warnings": [
             "Reference bot percentages and strikes are "
             "third-party classifications, not official PUBG bans.",
-            "Reference snapshot is not a verified "
+            "Reference is a rolling provider measurement, not a verified "
             "end-of-week measurement.",
             "Reference scope is unranked squad; weekly "
             "performance includes all supported unranked modes."

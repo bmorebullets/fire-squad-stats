@@ -8,6 +8,11 @@ on:
         required: true
         type: boolean
         default: false
+      initialize_bot_archive:
+        description: Authorize first-time bot archive initialization
+        required: true
+        type: boolean
+        default: false
   schedule:
     - cron: '0 13 * * *'
 
@@ -26,12 +31,12 @@ jobs:
 
     steps:
       - name: Checkout public repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
 
       - name: Checkout private archive
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: bmorebullets/fire-squad-private
           ref: main
@@ -40,7 +45,7 @@ jobs:
           fetch-depth: 0
 
       - name: Configure Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -69,3 +74,19 @@ jobs:
           fi
 
           python -B scripts/collect_bans.py "${args[@]}"
+
+      - name: Collect encrypted bot history
+        if: ${{ !cancelled() && (success() || failure()) }}
+        env:
+          BAN_HISTORY_KEY: ${{ secrets.BAN_HISTORY_KEY }}
+          PUBGCLANS_USERNAME: ${{ secrets.PUBGCLANS_USERNAME }}
+          PUBGCLANS_PASSWORD: ${{ secrets.PUBGCLANS_PASSWORD }}
+          INITIALIZE_BOT_ARCHIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.initialize_bot_archive }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--private-checkout private-archive)
+          if [[ "$INITIALIZE_BOT_ARCHIVE" == "true" ]]; then
+            args+=(--authorize-initialize)
+          fi
+          python -B scripts/collect_bots.py "${args[@]}"
