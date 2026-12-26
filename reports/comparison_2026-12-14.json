@@ -11,6 +11,7 @@
   "minimum_matches": 20,
   "comparison_status": "provisional",
   "warnings": [
+    "Official count 27 differs from active roster count 26",
     "Previous reporting period has potentially incomplete historical match coverage.",
     "Historical membership at match time has not been established."
   ],

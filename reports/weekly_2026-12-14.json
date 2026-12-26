@@ -4,11 +4,13 @@
   "period_start": "2026-12-14",
   "period_end": "2026-12-20",
   "timezone": "America/New_York",
-  "generated_at": "2026-12-25T17:38:02.012625+00:00",
+  "generated_at": "2026-12-26T16:53:59.246429+00:00",
   "minimum_matches": 20,
   "roster_members": 26,
-  "official_member_count": 26,
-  "roster_warnings": [],
+  "official_member_count": 27,
+  "roster_warnings": [
+    "Official count 27 differs from active roster count 26"
+  ],
   "membership_basis": "Current verified roster",
   "active_players": 20,
   "eligible_players": 17,
