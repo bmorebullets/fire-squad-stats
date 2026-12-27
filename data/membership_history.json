@@ -194,5 +194,35 @@
     "name": "theKINGCOBRA427",
     "account_id": "account.2171547aaab24890b683d4ecdb01f33d",
     "platform": "xbox"
+  },
+  {
+    "event": "departure_observed",
+    "observed_at": "2026-12-27T17:19:37.938728+00:00",
+    "name": "cberhow",
+    "account_id": "account.5b772d2f045b4115986440847c1d3aac",
+    "platform": "xbox"
+  },
+  {
+    "event": "departure_observed",
+    "observed_at": "2026-12-27T17:19:37.938728+00:00",
+    "name": "theKINGCOBRA427",
+    "account_id": "account.2171547aaab24890b683d4ecdb01f33d",
+    "platform": "xbox"
+  },
+  {
+    "event": "departure_observed",
+    "observed_at": "2026-12-27T17:19:37.938728+00:00",
+    "name": "theBL4CKsheba13",
+    "account_id": "account.cc31ca10903748b19ad2973555d6a4eb",
+    "platform": "xbox"
+  },
+  {
+    "event": "first_seen",
+    "observed_at": "2026-12-27T17:22:37.338627+00:00",
+    "source": "official_pubg_api_match_discovery",
+    "membership_join_date": null,
+    "account_id": "account.5dff1d7d248a4dd5b0d3a8361230e277",
+    "name": "Quric23",
+    "platform": "psn"
   }
 ]

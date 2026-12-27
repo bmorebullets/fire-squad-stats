@@ -11,58 +11,57 @@
   "minimum_matches": 20,
   "comparison_status": "provisional",
   "warnings": [
-    "Official count 27 differs from active roster count 26",
     "Previous reporting period has potentially incomplete historical match coverage.",
     "Historical membership at match time has not been established."
   ],
   "summary": {
     "player_rounds": {
-      "current": 936,
+      "current": 978,
       "previous": 518,
-      "change": 418,
-      "pct_change": 80.69
+      "change": 460,
+      "pct_change": 88.8
     },
     "player_wins": {
-      "current": 77,
+      "current": 78,
       "previous": 34,
-      "change": 43,
-      "pct_change": 126.47
+      "change": 44,
+      "pct_change": 129.41
     },
     "kills": {
-      "current": 1340,
+      "current": 1396,
       "previous": 734,
-      "change": 606,
-      "pct_change": 82.56
+      "change": 662,
+      "pct_change": 90.19
     },
     "assists": {
-      "current": 522,
+      "current": 533,
       "previous": 306,
-      "change": 216,
-      "pct_change": 70.59
+      "change": 227,
+      "pct_change": 74.18
     },
     "damage": {
-      "current": 186952.97,
+      "current": 196544.47,
       "previous": 105738.73,
-      "change": 81214.24,
-      "pct_change": 76.81
+      "change": 90805.74,
+      "pct_change": 85.88
     },
     "adr": {
-      "current": 199.74,
+      "current": 200.97,
       "previous": 204.13,
-      "change": -4.39,
-      "pct_change": -2.15
+      "change": -3.16,
+      "pct_change": -1.55
     },
     "kad": {
-      "current": 3.99,
+      "current": 3.98,
       "previous": 4.05,
-      "change": -0.06,
-      "pct_change": -1.48
+      "change": -0.07,
+      "pct_change": -1.73
     },
     "win_pct": {
-      "current": 8.23,
+      "current": 7.98,
       "previous": 6.56,
-      "change": 1.67,
-      "pct_change": 25.46
+      "change": 1.42,
+      "pct_change": 21.65
     },
     "active_players": {
       "current": 20,
@@ -70,9 +69,9 @@
       "change": 1
     },
     "eligible_players": {
-      "current": 17,
+      "current": 18,
       "previous": 12,
-      "change": 5
+      "change": 6
     }
   },
   "players": [
@@ -277,11 +276,36 @@
       "kpr_change": null
     },
     {
+      "name": "Quric23",
+      "account_id": "account.5dff1d7d248a4dd5b0d3a8361230e277",
+      "current_rank": 9,
+      "previous_rank": null,
+      "rank_change": null,
+      "eligibility_status": "new_roster_member",
+      "current_rounds": 45,
+      "previous_rounds": null,
+      "current_kad": 3.62,
+      "previous_kad": null,
+      "current_adr": 213.14,
+      "previous_adr": null,
+      "rounds_change": null,
+      "rounds_pct_change": null,
+      "kad_change": null,
+      "kad_pct_change": null,
+      "adr_change": null,
+      "adr_pct_change": null,
+      "kills_change": null,
+      "assists_change": null,
+      "wins_change": null,
+      "win_pct_point_change": null,
+      "kpr_change": null
+    },
+    {
       "name": "GuardOfEdenX",
       "account_id": "account.55c4b5c382ed45369a78ffb4f2a6d3ee",
-      "current_rank": 9,
+      "current_rank": 10,
       "previous_rank": 4,
-      "rank_change": -5,
+      "rank_change": -6,
       "eligibility_status": "qualified",
       "current_rounds": 100,
       "previous_rounds": 73,
@@ -304,9 +328,9 @@
     {
       "name": "bmorebullets",
       "account_id": "account.b6294cbba15f46ed8f326b7ec4c2b9ea",
-      "current_rank": 10,
+      "current_rank": 11,
       "previous_rank": 8,
-      "rank_change": -2,
+      "rank_change": -3,
       "eligibility_status": "qualified",
       "current_rounds": 40,
       "previous_rounds": 28,
@@ -329,9 +353,9 @@
     {
       "name": "Johnwick669",
       "account_id": "account.673e8de89b5646cc980915377f813203",
-      "current_rank": 11,
+      "current_rank": 12,
       "previous_rank": 10,
-      "rank_change": -1,
+      "rank_change": -2,
       "eligibility_status": "qualified",
       "current_rounds": 48,
       "previous_rounds": 35,
@@ -354,9 +378,9 @@
     {
       "name": "FishY Aliz",
       "account_id": "account.7c4b6ab39b5d4732b7b99ad9f55c4172",
-      "current_rank": 12,
+      "current_rank": 13,
       "previous_rank": 9,
-      "rank_change": -3,
+      "rank_change": -4,
       "eligibility_status": "qualified",
       "current_rounds": 25,
       "previous_rounds": 27,
@@ -379,9 +403,9 @@
     {
       "name": "dee3ed",
       "account_id": "account.3da782dc485e4abe96491d540b4fddaa",
-      "current_rank": 13,
+      "current_rank": 14,
       "previous_rank": 11,
-      "rank_change": -2,
+      "rank_change": -3,
       "eligibility_status": "qualified",
       "current_rounds": 114,
       "previous_rounds": 25,
@@ -404,7 +428,7 @@
     {
       "name": "Doctor Venkman",
       "account_id": "account.9f41a4f15877459e874b4110b3b576f8",
-      "current_rank": 14,
+      "current_rank": 15,
       "previous_rank": null,
       "rank_change": null,
       "eligibility_status": "newly_qualified",
@@ -429,9 +453,9 @@
     {
       "name": "JimmyHoffa15090",
       "account_id": "account.688d54a7e124474ab27d41cabfb8bdf4",
-      "current_rank": 15,
+      "current_rank": 16,
       "previous_rank": 6,
-      "rank_change": -9,
+      "rank_change": -10,
       "eligibility_status": "qualified",
       "current_rounds": 33,
       "previous_rounds": 20,
@@ -454,7 +478,7 @@
     {
       "name": "BoofannyH",
       "account_id": "account.b4b609535b5e4844ae4cd30cff77e6ae",
-      "current_rank": 16,
+      "current_rank": 17,
       "previous_rank": null,
       "rank_change": null,
       "eligibility_status": "newly_qualified",
@@ -479,7 +503,7 @@
     {
       "name": "TallishQuasar32",
       "account_id": "account.7dbfaa8c6499437cbd339009967a8d94",
-      "current_rank": 17,
+      "current_rank": 18,
       "previous_rank": null,
       "rank_change": null,
       "eligibility_status": "newly_qualified",
@@ -550,31 +574,6 @@
       "wins_change": 0,
       "win_pct_point_change": 0.0,
       "kpr_change": -0.6
-    },
-    {
-      "name": "cberhow",
-      "account_id": "account.5b772d2f045b4115986440847c1d3aac",
-      "current_rank": null,
-      "previous_rank": null,
-      "rank_change": null,
-      "eligibility_status": "unqualified",
-      "current_rounds": 3,
-      "previous_rounds": 0,
-      "current_kad": 0.0,
-      "previous_kad": 0,
-      "current_adr": 0.0,
-      "previous_adr": 0,
-      "rounds_change": 3,
-      "rounds_pct_change": null,
-      "kad_change": null,
-      "kad_pct_change": null,
-      "adr_change": null,
-      "adr_pct_change": null,
-      "kills_change": 0,
-      "assists_change": 0,
-      "wins_change": 0,
-      "win_pct_point_change": null,
-      "kpr_change": null
     },
     {
       "name": "ajleger300",
@@ -675,57 +674,11 @@
       "wins_change": 0,
       "win_pct_point_change": null,
       "kpr_change": null
-    },
-    {
-      "name": "theBL4CKsheba13",
-      "account_id": "account.cc31ca10903748b19ad2973555d6a4eb",
-      "current_rank": null,
-      "previous_rank": null,
-      "rank_change": null,
-      "eligibility_status": "unqualified",
-      "current_rounds": 0,
-      "previous_rounds": 0,
-      "current_kad": 0,
-      "previous_kad": 0,
-      "current_adr": 0,
-      "previous_adr": 0,
-      "rounds_change": 0,
-      "rounds_pct_change": null,
-      "kad_change": null,
-      "kad_pct_change": null,
-      "adr_change": null,
-      "adr_pct_change": null,
-      "kills_change": 0,
-      "assists_change": 0,
-      "wins_change": 0,
-      "win_pct_point_change": null,
-      "kpr_change": null
-    },
-    {
-      "name": "theKINGCOBRA427",
-      "account_id": "account.2171547aaab24890b683d4ecdb01f33d",
-      "current_rank": null,
-      "previous_rank": null,
-      "rank_change": null,
-      "eligibility_status": "unqualified",
-      "current_rounds": 0,
-      "previous_rounds": 0,
-      "current_kad": 0,
-      "previous_kad": 0,
-      "current_adr": 0,
-      "previous_adr": 0,
-      "rounds_change": 0,
-      "rounds_pct_change": null,
-      "kad_change": null,
-      "kad_pct_change": null,
-      "adr_change": null,
-      "adr_pct_change": null,
-      "kills_change": 0,
-      "assists_change": 0,
-      "wins_change": 0,
-      "win_pct_point_change": null,
-      "kpr_change": null
     }
   ],
-  "departed_or_absent_players": []
+  "departed_or_absent_players": [
+    "cberhow",
+    "theBL4CKsheba13",
+    "theKINGCOBRA427"
+  ]
 }
