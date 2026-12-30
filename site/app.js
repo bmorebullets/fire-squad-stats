@@ -186,14 +186,14 @@ function renderAwards() {
     if (summary?.status === "provisional") {
         notes.push("PROVISIONAL AWARDS");
     } else if (summary?.status === "incomplete_reference") {
-        notes.push("Incomplete reference coverage. Awards withheld.");
+        notes.push("Incomplete reference coverage. Adjusted awards withheld.");
     } else if (!summary || summary.status === "missing_reference") {
         notes.push("No reference snapshot available for this week.");
     }
 
     if (summary?.reference_observed_at) {
         notes.push(
-            "Reference snapshot: " +
+            "Latest archived reference observation: " +
             new Date(summary.reference_observed_at)
                 .toLocaleString("en-US", {
                     timeZone: "America/New_York",

@@ -29,6 +29,12 @@ parser.add_argument(
     "--week-start",
     help="Reporting week Monday in YYYY-MM-DD format"
 )
+parser.add_argument(
+    "--allow-reference-unavailable",
+    action="store_true",
+    help="Continue official reporting if reference loading fails"
+)
+
 args = parser.parse_args()
 
 if args.week_start:
@@ -175,7 +181,8 @@ adjusted_summary = add_bot_statistics(
     period_start,
     period_end,
     start_sql,
-    end_sql
+    end_sql,
+    allow_reference_unavailable=args.allow_reference_unavailable
 )
 
 players.sort(

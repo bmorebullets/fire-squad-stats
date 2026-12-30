@@ -59,6 +59,7 @@ jobs:
 
       - name: Collect encrypted ban history
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BAN_HISTORY_KEY: ${{ secrets.BAN_HISTORY_KEY }}
           PUBGCLANS_USERNAME: ${{ secrets.PUBGCLANS_USERNAME }}
           PUBGCLANS_PASSWORD: ${{ secrets.PUBGCLANS_PASSWORD }}
@@ -66,6 +67,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "schedule" && "$(TZ=America/New_York date +%u)" == "2" ]]; then
+            echo "Scheduled Tuesday ban collection skipped."
+            exit 0
+          fi
 
           args=(--private-checkout private-archive)
 

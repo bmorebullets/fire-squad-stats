@@ -34,12 +34,39 @@ def select_reference(history, cutoff):
     entries = [e for e in history["days"].values() if timestamp(e["observed_at"]) < cutoff]
     if not entries:
         return None
-    entry = max(entries, key=lambda e: timestamp(e["observed_at"]))
+    entries.sort(
+        key=lambda e: timestamp(e["observed_at"]),
+        reverse=True
+    )
+
     players = {}
-    for account, record in entry["players"].items():
-        if scan_status(record, cutoff.isoformat()) == "fresh":
-            players[account] = {"bot_pct": record["bot_percent"], "strikes": record["bot_strikes"], "platform": record["platform"]}
-    return {"players": players, "source": "PUBGClans.net", "observed_at": entry["observed_at"], "game_mode": "squad", "status": "provisional"}
+    seen = set()
+
+    for entry in entries:
+        for account, record in entry["players"].items():
+
+            if account in seen:
+                continue
+
+            seen.add(account)
+
+            if scan_status(record, cutoff.isoformat()) != "fresh":
+                continue
+
+            players[account] = {
+                "bot_pct": record["bot_percent"],
+                "strikes": record["bot_strikes"],
+                "platform": record["platform"],
+                "observed_at": entry["observed_at"]
+            }
+
+    return {
+        "players": players,
+        "source": "PUBGClans.net",
+        "observed_at": entries[0]["observed_at"],
+        "game_mode": "squad",
+        "status": "provisional"
+    }
 
 
 def add_bot_statistics(
@@ -48,13 +75,25 @@ def add_bot_statistics(
     period_start,
     period_end,
     start_sql,
-    end_sql
+    end_sql,
+    *,
+    allow_reference_unavailable=False
 ):
 
-    snapshot = load_reference(
-        period_start,
-        period_end
-    )
+    reference_error = False
+
+    try:
+        snapshot = load_reference(period_start, period_end)
+    except Exception:
+        if not allow_reference_unavailable:
+            raise
+
+        snapshot = None
+        reference_error = True
+        print(
+            "WARNING: Reference archive unavailable or invalid. "
+            "Continuing official PUBG reporting."
+        )
 
     reference = (
         snapshot["players"] if snapshot else {}
@@ -148,9 +187,7 @@ def add_bot_statistics(
             "reference_source": (
                 snapshot["source"] if snapshot else None
             ),
-            "reference_observed_at": (
-                snapshot["observed_at"] if snapshot else None
-            ),
+            "reference_observed_at": ref.get("observed_at"),
             "reference_game_mode": (
                 snapshot["game_mode"] if snapshot else None
             ),
@@ -218,10 +255,17 @@ def add_bot_statistics(
             "third-party classifications, not official PUBG bans.",
             "Reference is a rolling provider measurement, not a verified "
             "end-of-week measurement.",
+            "Each player uses their latest eligible observation "
+            "recorded before the reporting cutoff.",
             "Reference scope is unranked squad; weekly "
             "performance includes all supported unranked modes."
         ] if snapshot else [
-            "No reference snapshot for this reporting week. "
+            (
+                "Reference archive unavailable or failed validation. "
+                "Official PUBG statistics remain available."
+                if reference_error else
+                "No reference snapshot for this reporting week."
+            ),
             "Adjusted awards are unavailable."
         ]
     }

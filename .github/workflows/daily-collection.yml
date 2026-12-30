@@ -3,7 +3,7 @@ name: FIRE Squad Daily Collection
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 11 * * *'
+    - cron: '0 5,11,17,23 * * *'
 
 permissions:
   contents: write
@@ -39,6 +39,9 @@ jobs:
       - name: Install discovery dependencies
         if: env.ENABLE_MATCH_DISCOVERY == '1'
         run: python -m pip install cryptography==51.0.1
+
+      - name: Validate reference selection policy
+        run: python -m unittest discover -s tests -p "test_weekly_reference.py" -v
 
       - name: Configure Git identity for discovery
         if: env.ENABLE_MATCH_DISCOVERY == '1'
@@ -146,6 +149,8 @@ jobs:
           PY
 
       - name: Checkout private ranking archive
+        id: ranking_archive
+        continue-on-error: true
         uses: actions/checkout@v5
         with:
           repository: bmorebullets/fire-squad-private
@@ -156,10 +161,10 @@ jobs:
 
       - name: Generate completed weekly reports
         env:
-          FIRE_BOT_PRIVATE_CHECKOUT: private-ranking-archive
+          FIRE_BOT_PRIVATE_CHECKOUT: ${{ steps.ranking_archive.outcome == 'success' && 'private-ranking-archive' || '' }}
           BAN_HISTORY_KEY: ${{ secrets.BAN_HISTORY_KEY }}
         run: |
-          python scripts/weekly_stats.py
+          python scripts/weekly_stats.py --allow-reference-unavailable
           python scripts/compare_weeks.py
 
       - name: Remove private ranking checkout
