@@ -577,6 +577,82 @@ award_graphic(
 
 print(f"Reporting week: {report['period_start']}")
 print(f"Qualified players: {len(eligible)}")
-print(f"Graphics generated: {len(categories) + 3}")
+
+def raw_award_graphic(title, award, filename, accent):
+    image, draw = new_graphic(
+        title, "INDIVIDUAL | OFFICIAL PUBG PERFORMANCE", accent
+    )
+
+    if award:
+        player = players_by_id[award["account_id"]]
+
+        draw.rounded_rectangle(
+            (60, 380, 1020, 1100),
+            radius=24, fill=PANEL, outline=accent, width=3
+        )
+
+        draw.text(
+            (540, 425), award["name"],
+            font=fitted_font(draw, award["name"], 66, 880),
+            fill=WHITE, anchor="ma"
+        )
+
+        draw.text(
+            (540, 520), f"{award['raw_kad']:.3f}",
+            font=font(132, True), fill=accent, anchor="ma"
+        )
+
+        draw.text(
+            (540, 670), "RAW KAD",
+            font=font(32, True), fill=MUTED, anchor="ma"
+        )
+
+        metrics = [
+            ("MATCHES", str(player["rounds"])),
+            ("RAW RANK", str(award["raw_rank"])),
+            ("WINS", str(player["wins"])),
+            ("AVERAGE DAMAGE", f"{player['adr']:.2f}")
+        ]
+
+        for index, (label, value) in enumerate(metrics):
+            y = 745 + index * 62
+            draw.text(
+                (105, y), label,
+                font=font(27, True), fill=MUTED
+            )
+            draw.text(
+                (975, y), value,
+                font=font(32, True), fill=accent, anchor="ra"
+            )
+    else:
+        draw.text(
+            (540, 560), "NO QUALIFYING AWARD",
+            font=font(40, True), fill=MUTED, anchor="ma"
+        )
+
+    draw.line((60, 1130, 1020, 1130), fill=TRACK, width=2)
+
+    draw.text(
+        (540, 1170),
+        f"OFFICIAL PUBG API | MINIMUM {report['minimum_matches']} MATCHES",
+        font=font(24), fill=MUTED, anchor="ma"
+    )
+
+    image.save(output / filename, optimize=True)
+    print(f"CREATED: {filename}")
+
+raw = report.get("raw_rankings") or {}
+
+raw_award_graphic(
+    "RAW MVP", raw.get("highest_raw_kad"),
+    "FIRE_Raw_MVP.png", GOLD
+)
+
+raw_award_graphic(
+    "RAW FIRE EXTINGUISHER", raw.get("extinguisher"),
+    "FIRE_Raw_Extinguisher.png", RED
+)
+
+print(f"Graphics generated: {len(categories) + 5}")
 print(f"Output: {output}")
 print("PNG GENERATION COMPLETE")

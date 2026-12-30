@@ -17,16 +17,22 @@ def payload(week, test=False):
         players=sorted((p for p in r['players'] if p['eligible'] and p[metric] is not None),key=lambda p:(-p[metric],p['account_id']))[:5]
         lines=[f"{i}. {safe(p['name'])}: {p[metric]:{'.0f' if metric in ('rounds','wins','kills','assists') else '.2f' if metric=='win_pct' else '.1f' if metric=='adr' else '.3f'}}" for i,p in enumerate(players,1)]
         fields.append({'name':'Individual | '+label,'value':'\n'.join(lines) or 'No eligible players'})
+    raw=r.get('raw_rankings') or {}
+    if raw:
+        for key,label in [('highest_raw_kad','Raw MVP'),('extinguisher','Raw Fire Extinguisher')]:
+            award=raw.get(key)
+            value=f"{safe(award['name'])} | KAD {award['raw_kad']:.3f}" if award else 'No qualifying award available'
+            fields.append({'name':'Individual | '+label,'value':value})
     a=r['adjusted_rankings']
     adjusted=sorted((p for p in r['players'] if p['eligible'] and p.get('adjusted_eligible') and p.get('adjusted_kad') is not None),key=lambda p:(-p['adjusted_kad'],p['account_id']))
     complete=len(adjusted)==r['eligible_players'] and bool(adjusted) and a.get('highest_adjusted_kad') is not None and a.get('extinguisher') is not None
     if complete:
         fields.append({'name':'Individual | Adjusted KAD','value':'\n'.join(f"{i}. {safe(p['name'])}: {p['adjusted_kad']:.3f}" for i,p in enumerate(adjusted[:5],1))})
-    for key,label in [('highest_adjusted_kad','FIRE MVP'),('extinguisher','The Extinguisher')]:
+    for key,label in [('highest_adjusted_kad','Adjusted MVP'),('extinguisher','Adjusted Fire Extinguisher')]:
         award=a.get(key)
         value=safe(award['name']) if complete and isinstance(award,dict) and 'name' in award else 'Pending qualifying bot-scan data'
         fields.append({'name':'Individual | '+label,'value':value})
-    if c:
+    if c.get('status') == 'available' and c.get('rankings'):
         fields.append({'name':'Clan Team | Results','value':f"Unique matches: {c['unique_matches']} | Confirmed unique wins: {c['confirmed_unique_clan_wins']} | Unresolved: {c['unresolved_matches']}"})
         for size,label in [('2','Pairings'),('3','Trios'),('4','Full FIRE SQUAD Teams')]:
             group=c['rankings'][size]
@@ -58,8 +64,10 @@ def payload(week, test=False):
         'Individual | Top Wingmen': 'Top five by total assists.',
         'Individual | Heavy Hitters': 'Top five by average damage per match.',
         'Individual | Adjusted KAD': 'Top five by KAD after applicable FIRE SQUAD bot adjustments.',
-        'Individual | FIRE MVP': 'Highest qualifying adjusted KAD.',
-        'Individual | The Extinguisher': 'Lowest qualifying adjusted KAD.',
+        'Individual | Raw MVP': 'Highest qualifying raw KAD.',
+        'Individual | Raw Fire Extinguisher': 'Lowest qualifying raw KAD.',
+        'Individual | Adjusted MVP': 'Highest qualifying adjusted KAD.',
+        'Individual | Adjusted Fire Extinguisher': 'Lowest qualifying adjusted KAD.',
         'Clan Team | Results': 'Unique recorded matches and confirmed clan wins; unresolved results are separate.',
         'Overall Clan | Week-over-Week Change': 'Change in recorded clan player performance from the previous week.',
     }
@@ -79,7 +87,11 @@ def attachment_request(body, week):
     from io import BytesIO
     names = ['FIRE_Top5_'+x+'.png' for x in ('Rounds','Wins','WinRate','Kills','Assists','ADR','KAD')]
     fields = {f['name']: f['value'] for f in body['embeds'][0]['fields']}
-    if 'Individual | Adjusted KAD' in fields:
+    if 'Individual | Raw MVP' in fields:
+        names += ['FIRE_Raw_MVP.png','FIRE_Raw_Extinguisher.png']
+        if 'Individual | Adjusted KAD' in fields:
+            names += ['FIRE_Top5_AdjustedKAD.png']
+    elif 'Individual | Adjusted KAD' in fields:
         names += ['FIRE_Top5_AdjustedKAD.png','FIRE_MVP.png','FIRE_Extinguisher.png']
     boundary = 'fire-'+secrets.token_hex(24)
     parts=[]; total=0

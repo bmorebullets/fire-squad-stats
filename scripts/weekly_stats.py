@@ -194,6 +194,34 @@ for player in players:
         rank += 1
         player["rank"] = rank
 
+
+raw_eligible = [p for p in players if p["eligible"]]
+
+def raw_award(player):
+    return {
+        "name": player["name"],
+        "account_id": player["account_id"],
+        "rounds": player["rounds"],
+        "raw_kad": round(player["_raw_kad"], 8),
+        "raw_rank": player["rank"],
+        "status": "calculated"
+    }
+
+raw_summary = {
+    "source": "PUBG API",
+    "status": "available" if raw_eligible else "insufficient_matches",
+    "minimum_matches": MIN_MATCHES,
+    "eligible_players": len(raw_eligible),
+    "highest_raw_kad": (
+        raw_award(raw_eligible[0]) if raw_eligible else None
+    ),
+    "extinguisher": (
+        raw_award(raw_eligible[-1])
+        if len(raw_eligible) >= 2 else None
+    )
+}
+
+for player in players:
     del player["_raw_kad"]
 
 total_rounds = sum(p["rounds"] for p in players)
@@ -240,6 +268,7 @@ report = {
             divide(total_wins, total_rounds) * 100, 2
         )
     },
+    "raw_rankings": raw_summary,
     "adjusted_rankings": adjusted_summary,
     "players": players
 }
@@ -250,7 +279,11 @@ from validate_publication import check_json as check_public_json
 from datetime import date as chemistry_date
 
 try:
-    chemistry = calculate_team_chemistry(DB_PATH, chemistry_date.fromisoformat(str(period_start)))
+    chemistry = calculate_team_chemistry(
+        DB_PATH,
+        chemistry_date.fromisoformat(str(period_start)),
+        roster_account_ids={m["account_id"] for m in roster["members"]}
+    )
 except ValueError:
     chemistry = {"status": "unavailable", "reason": "team_data_validation_failed"}
 else:

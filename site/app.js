@@ -146,19 +146,34 @@ function renderAwards() {
 
     selector.value = state.rankingMode;
 
+    const raw = state.report.raw_rankings;
+    const rawMvp = raw?.highest_raw_kad;
+    const rawLast = raw?.extinguisher;
     const mvp = summary?.highest_adjusted_kad;
     const last = summary?.extinguisher;
 
     $("fire-awards").innerHTML = [
         card(
-            "FIRE MVP",
+            "Raw MVP",
+            rawMvp?.name ?? "Unavailable",
+            rawMvp ? `${number(rawMvp.raw_kad, 3)} raw KAD`
+                : "No qualifying award available"
+        ),
+        card(
+            "Raw Fire Extinguisher",
+            rawLast?.name ?? "Unavailable",
+            rawLast ? `${number(rawLast.raw_kad, 3)} raw KAD`
+                : "At least two qualifying players required"
+        ),
+        card(
+            "Adjusted MVP",
             mvp?.name ?? "Unavailable",
             mvp
                 ? `${number(mvp.adjusted_kad, 3)} adjusted KAD`
                 : "Complete reference coverage required"
         ),
         card(
-            "The Extinguisher",
+            "Adjusted Fire Extinguisher",
             last?.name ?? "Unavailable",
             last
                 ? `${number(last.adjusted_kad, 3)} adjusted KAD`
@@ -265,10 +280,16 @@ function renderLeaderboard() {
     });
 
     $("leaderboard-body").innerHTML = players.map(p => {
-        const awards = state.report.adjusted_rankings;
+        const awards = state.rankingMode === "adjusted"
+            ? state.report.adjusted_rankings
+            : state.report.raw_rankings;
+
+        const mvp = state.rankingMode === "adjusted"
+            ? awards?.highest_adjusted_kad
+            : awards?.highest_raw_kad;
 
         const classes = [
-            awards?.highest_adjusted_kad?.account_id === p.account_id
+            mvp?.account_id === p.account_id
                 ? "mvp-row" : "",
             awards?.extinguisher?.account_id === p.account_id
                 ? "extinguisher-row" : "",

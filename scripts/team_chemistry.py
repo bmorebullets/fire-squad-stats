@@ -37,7 +37,7 @@ def rank_team_combinations(combinations):
 def require(condition,message):
     if not condition: raise ValueError(message)
 
-def calculate(database, start):
+def calculate(database, start, roster_account_ids=None):
     database=Path(database)
     require(type(start) is date and start.weekday()==0, "Expected Monday date.")
     eastern = ZoneInfo("America/New_York")
@@ -53,6 +53,19 @@ def calculate(database, start):
 
     clan_id = "clan.5b3757a892874ac9aa2a4183a2fbce7a"
 
+    if roster_account_ids is None:
+        scope_sql = "AND p.clan_id = ? AND p.platform IN ('xbox', 'psn')"
+        scope_params = (clan_id,)
+    else:
+        ids = sorted(set(roster_account_ids))
+        if ids:
+            placeholders = ",".join("?" for _ in ids)
+            scope_sql = f"AND pm.account_id IN ({placeholders})"
+            scope_params = tuple(ids)
+        else:
+            scope_sql = "AND 1 = 0"
+            scope_params = ()
+
     with closing(sqlite3.connect(
         database.resolve().as_uri() + "?mode=ro",
         uri=True
@@ -61,7 +74,7 @@ def calculate(database, start):
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA query_only = ON")
 
-        rows = conn.execute("""
+        rows = conn.execute(f"""
             SELECT
                 pm.match_id,
                 pm.account_id,
@@ -85,8 +98,7 @@ def calculate(database, start):
                 ON b.match_id = pm.match_id
             WHERE julianday(m.created_at) >= julianday(?)
               AND julianday(m.created_at) < julianday(?)
-              AND p.clan_id = ?
-              AND p.platform IN ('xbox', 'psn')
+              {scope_sql}
               AND m.match_type = 'official'
               AND m.game_mode IN (
                   'solo', 'solo-fpp',
@@ -97,7 +109,7 @@ def calculate(database, start):
         """, (
             start_utc.isoformat(),
             end_utc.isoformat(),
-            clan_id
+            *scope_params
         )).fetchall()
 
 
