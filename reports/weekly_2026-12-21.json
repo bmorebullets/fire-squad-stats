@@ -4,7 +4,7 @@
   "period_start": "2026-12-21",
   "period_end": "2026-12-27",
   "timezone": "America/New_York",
-  "generated_at": "2026-12-30T13:35:06.756236+00:00",
+  "generated_at": "2026-12-30T15:06:23.328561+00:00",
   "minimum_matches": 20,
   "roster_members": 24,
   "official_member_count": 24,
@@ -57,6 +57,7 @@
     "warnings": [
       "Reference bot percentages and strikes are third-party classifications, not official PUBG bans.",
       "Reference is a rolling provider measurement, not a verified end-of-week measurement.",
+      "Each player uses their latest eligible observation recorded before the reporting cutoff.",
       "Reference scope is unranked squad; weekly performance includes all supported unranked modes."
     ]
   },
@@ -476,7 +477,7 @@
       "official_weekly_bot_covered_matches": 54,
       "official_weekly_bot_coverage_pct": 100.0,
       "reference_source": "PUBGClans.net",
-      "reference_observed_at": "2026-12-27T18:19:41.256915+00:00",
+      "reference_observed_at": null,
       "reference_game_mode": "squad",
       "reference_status": "missing",
       "adjusted_rank": null
@@ -826,7 +827,7 @@
       "official_weekly_bot_covered_matches": 22,
       "official_weekly_bot_coverage_pct": 100.0,
       "reference_source": "PUBGClans.net",
-      "reference_observed_at": "2026-12-27T18:19:41.256915+00:00",
+      "reference_observed_at": null,
       "reference_game_mode": "squad",
       "reference_status": "missing",
       "adjusted_rank": null
@@ -1106,7 +1107,7 @@
       "official_weekly_bot_covered_matches": 105,
       "official_weekly_bot_coverage_pct": 100.0,
       "reference_source": "PUBGClans.net",
-      "reference_observed_at": "2026-12-27T18:19:41.256915+00:00",
+      "reference_observed_at": null,
       "reference_game_mode": "squad",
       "reference_status": "missing",
       "adjusted_rank": null
@@ -1596,7 +1597,7 @@
       "official_weekly_bot_covered_matches": 0,
       "official_weekly_bot_coverage_pct": null,
       "reference_source": "PUBGClans.net",
-      "reference_observed_at": "2026-12-27T18:19:41.256915+00:00",
+      "reference_observed_at": null,
       "reference_game_mode": "squad",
       "reference_status": "missing",
       "adjusted_rank": null
@@ -1666,7 +1667,7 @@
       "official_weekly_bot_covered_matches": 0,
       "official_weekly_bot_coverage_pct": null,
       "reference_source": "PUBGClans.net",
-      "reference_observed_at": "2026-12-27T18:19:41.256915+00:00",
+      "reference_observed_at": null,
       "reference_game_mode": "squad",
       "reference_status": "missing",
       "adjusted_rank": null
